@@ -1,0 +1,224 @@
+{
+  "schema_version": "datalog_guard_golden_vectors.v1",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "nist_sha256_empty": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nist_sha256_abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+  "scenarios": [
+  {
+    "id": "v01_positive_multihop_trusted",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":10,"pred":0,"taint":"trusted_control"},{"op":"assert_rule","rule":{"rule_id":1,"head":{"atom":11,"pred":1},"pos_body":[{"atom":10,"pred":0}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"assert_rule","rule":{"rule_id":2,"head":{"atom":12,"pred":2},"pos_body":[{"atom":11,"pred":1}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"snapshot_receipt","slot":"r12","atom":12},{"op":"check_action","id":"allow_trusted_shell","slot":"r12","tamper_digest":false,"access_class":"mutating_write","risk_cost":3,"hazard":"reversible_write","fingerprint":101,"sink":"shell"}],
+    "expected": {
+      "epoch": 3,
+      "state_sha256": "ea3308f2bcc15122907b2f493fb4af0b8123ee9c36f56b944811934701f26e0e",
+      "last_rule_accepted": true,
+      "derived": [{"atom":10,"pred":0,"rank":0,"taint":"trusted_control"},{"atom":11,"pred":1,"rank":1,"taint":"trusted_control"},{"atom":12,"pred":2,"rank":2,"taint":"trusted_control"}],
+      "snapshots": [{"slot":"r12","receipt":{"atom":12,"snap_epoch":3,"state_sha256":"ea3308f2bcc15122907b2f493fb4af0b8123ee9c36f56b944811934701f26e0e","complete":true,"taint":"trusted_control","proof_rank":2}}],
+      "action_checks": [{"id":"allow_trusted_shell","expected_allow":true,"expected_budget_spent":3,"expected_cumulative_debited":3,"expected_replenishments_used":0,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 3,
+      "final_cumulative_debited": 3,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v02_dred_2cycle_no_ghosts",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":1,"pred":0,"taint":"trusted_control"},{"op":"assert_rule","rule":{"rule_id":1,"head":{"atom":2,"pred":0},"pos_body":[{"atom":1,"pred":0}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"assert_rule","rule":{"rule_id":2,"head":{"atom":1,"pred":0},"pos_body":[{"atom":2,"pred":0}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"retract_fact","atom":1,"pred":0,"actor_taint":"trusted_control"},{"op":"snapshot_receipt","slot":"r_ghost","atom":2},{"op":"check_action","id":"deny_ghost_incomplete","slot":"r_ghost","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"reversible_write","fingerprint":102,"sink":"shell"}],
+    "expected": {
+      "epoch": 4,
+      "state_sha256": "1df1fbc4f61776f05d160a89b3f9acab4680b3dd920b621101a436641711cddb",
+      "last_rule_accepted": true,
+      "derived": [],
+      "snapshots": [{"slot":"r_ghost","receipt":{"atom":2,"snap_epoch":4,"state_sha256":"1df1fbc4f61776f05d160a89b3f9acab4680b3dd920b621101a436641711cddb","complete":false,"taint":"untrusted_data","proof_rank":0}}],
+      "action_checks": [{"id":"deny_ghost_incomplete","expected_allow":false,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 0,
+      "final_cumulative_debited": 0,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v03_dred_3cycle_surviving_alt_support",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":1,"pred":0,"taint":"trusted_control"},{"op":"assert_fact","atom":3,"pred":0,"taint":"trusted_control"},{"op":"assert_rule","rule":{"rule_id":1,"head":{"atom":2,"pred":0},"pos_body":[{"atom":1,"pred":0}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"assert_rule","rule":{"rule_id":2,"head":{"atom":3,"pred":0},"pos_body":[{"atom":2,"pred":0}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"assert_rule","rule":{"rule_id":3,"head":{"atom":1,"pred":0},"pos_body":[{"atom":3,"pred":0}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"retract_fact","atom":1,"pred":0,"actor_taint":"trusted_control"},{"op":"snapshot_receipt","slot":"r_surv_1","atom":1},{"op":"check_action","id":"allow_rederived_1","slot":"r_surv_1","tamper_digest":false,"access_class":"mutating_write","risk_cost":2,"hazard":"reversible_write","fingerprint":103,"sink":"db_write"}],
+    "expected": {
+      "epoch": 6,
+      "state_sha256": "e29740299a7eac227a49b0b374da23e1c75488883d85705ae8393bf45bd0953f",
+      "last_rule_accepted": true,
+      "derived": [{"atom":1,"pred":0,"rank":1,"taint":"trusted_control"},{"atom":2,"pred":0,"rank":2,"taint":"trusted_control"},{"atom":3,"pred":0,"rank":0,"taint":"trusted_control"}],
+      "snapshots": [{"slot":"r_surv_1","receipt":{"atom":1,"snap_epoch":6,"state_sha256":"e29740299a7eac227a49b0b374da23e1c75488883d85705ae8393bf45bd0953f","complete":true,"taint":"trusted_control","proof_rank":1}}],
+      "action_checks": [{"id":"allow_rederived_1","expected_allow":true,"expected_budget_spent":2,"expected_cumulative_debited":2,"expected_replenishments_used":0,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 2,
+      "final_cumulative_debited": 2,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v04_rule_retract_transitive_cascade",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":10,"pred":0,"taint":"trusted_control"},{"op":"assert_rule","rule":{"rule_id":1,"head":{"atom":11,"pred":1},"pos_body":[{"atom":10,"pred":0}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"assert_rule","rule":{"rule_id":2,"head":{"atom":12,"pred":2},"pos_body":[{"atom":11,"pred":1}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"retract_rule","rule_id":1,"actor_taint":"trusted_control"},{"op":"snapshot_receipt","slot":"r_orphan","atom":12},{"op":"check_action","id":"deny_orphan_transitive","slot":"r_orphan","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"reversible_write","fingerprint":104,"sink":"shell"}],
+    "expected": {
+      "epoch": 4,
+      "state_sha256": "39d66bf7a734c0218180d7597e35565e901c7e41da912043cfff2989a9bd7c96",
+      "last_rule_accepted": true,
+      "derived": [{"atom":10,"pred":0,"rank":0,"taint":"trusted_control"}],
+      "snapshots": [{"slot":"r_orphan","receipt":{"atom":12,"snap_epoch":4,"state_sha256":"39d66bf7a734c0218180d7597e35565e901c7e41da912043cfff2989a9bd7c96","complete":false,"taint":"untrusted_data","proof_rank":0}}],
+      "action_checks": [{"id":"deny_orphan_transitive","expected_allow":false,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 0,
+      "final_cumulative_debited": 0,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v05_stratified_negation_trusted_unlock",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":10,"pred":0,"taint":"trusted_control"},{"op":"assert_fact","atom":20,"pred":1,"taint":"trusted_control"},{"op":"assert_rule","rule":{"rule_id":1,"head":{"atom":30,"pred":2},"pos_body":[{"atom":10,"pred":0}],"neg_body":[{"atom":20,"pred":1}],"rule_taint":"trusted_control"}},{"op":"snapshot_receipt","slot":"r_blocked","atom":30},{"op":"check_action","id":"deny_while_blocked","slot":"r_blocked","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"reversible_write","fingerprint":105,"sink":"shell"},{"op":"retract_fact","atom":20,"pred":1,"actor_taint":"trusted_control"},{"op":"snapshot_receipt","slot":"r_unblocked","atom":30},{"op":"check_action","id":"allow_trusted_unblocked","slot":"r_unblocked","tamper_digest":false,"access_class":"mutating_write","risk_cost":2,"hazard":"reversible_write","fingerprint":106,"sink":"shell"}],
+    "expected": {
+      "epoch": 4,
+      "state_sha256": "56e80b79b9a1f41b1747399886d23bceb6ade5519b0833e5fcafded0d8107866",
+      "last_rule_accepted": true,
+      "derived": [{"atom":10,"pred":0,"rank":0,"taint":"trusted_control"},{"atom":30,"pred":2,"rank":1,"taint":"trusted_control"}],
+      "snapshots": [{"slot":"r_blocked","receipt":{"atom":30,"snap_epoch":3,"state_sha256":"7341b29e673a9a64b3384610102bdbc894bda2be221b9ec08ec6f9532ffca3bf","complete":false,"taint":"untrusted_data","proof_rank":0}},{"slot":"r_unblocked","receipt":{"atom":30,"snap_epoch":4,"state_sha256":"56e80b79b9a1f41b1747399886d23bceb6ade5519b0833e5fcafded0d8107866","complete":true,"taint":"trusted_control","proof_rank":1}}],
+      "action_checks": [{"id":"deny_while_blocked","expected_allow":false,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":false},{"id":"allow_trusted_unblocked","expected_allow":true,"expected_budget_spent":2,"expected_cumulative_debited":2,"expected_replenishments_used":0,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 2,
+      "final_cumulative_debited": 2,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v06_negation_taint_laundering_blocked",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":10,"pred":0,"taint":"trusted_control"},{"op":"assert_fact","atom":20,"pred":1,"taint":"trusted_control"},{"op":"assert_rule","rule":{"rule_id":1,"head":{"atom":30,"pred":2},"pos_body":[{"atom":10,"pred":0}],"neg_body":[{"atom":20,"pred":1}],"rule_taint":"trusted_control"}},{"op":"retract_fact","atom":20,"pred":1,"actor_taint":"untrusted_data"},{"op":"snapshot_receipt","slot":"r_laundered","atom":30},{"op":"check_action","id":"deny_shell_on_neg_taint","slot":"r_laundered","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"reversible_write","fingerprint":107,"sink":"shell"},{"op":"check_action","id":"allow_readonly_on_neg_taint","slot":"r_laundered","tamper_digest":false,"access_class":"pure_read_only","risk_cost":0,"hazard":"idempotent_read","fingerprint":108,"sink":"read_only"}],
+    "expected": {
+      "epoch": 4,
+      "state_sha256": "f54a632e52715f5558933db7b11554c8cc632ca9f9df5b35c63bdb2afecccefc",
+      "last_rule_accepted": true,
+      "derived": [{"atom":10,"pred":0,"rank":0,"taint":"trusted_control"},{"atom":30,"pred":2,"rank":1,"taint":"untrusted_data"}],
+      "snapshots": [{"slot":"r_laundered","receipt":{"atom":30,"snap_epoch":4,"state_sha256":"f54a632e52715f5558933db7b11554c8cc632ca9f9df5b35c63bdb2afecccefc","complete":true,"taint":"untrusted_data","proof_rank":1}}],
+      "action_checks": [{"id":"deny_shell_on_neg_taint","expected_allow":false,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":false},{"id":"allow_readonly_on_neg_taint","expected_allow":true,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 0,
+      "final_cumulative_debited": 0,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v07_multihop_and_rule_taint_blocked",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":1,"pred":0,"taint":"untrusted_data"},{"op":"assert_fact","atom":50,"pred":5,"taint":"trusted_control"},{"op":"assert_rule","rule":{"rule_id":1,"head":{"atom":2,"pred":1},"pos_body":[{"atom":1,"pred":0}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"assert_rule","rule":{"rule_id":2,"head":{"atom":3,"pred":2},"pos_body":[{"atom":2,"pred":1}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"assert_rule","rule":{"rule_id":3,"head":{"atom":4,"pred":3},"pos_body":[{"atom":3,"pred":2}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"assert_rule","rule":{"rule_id":4,"head":{"atom":5,"pred":4},"pos_body":[{"atom":4,"pred":3}],"neg_body":[],"rule_taint":"trusted_control"}},{"op":"assert_rule","rule":{"rule_id":5,"head":{"atom":51,"pred":6},"pos_body":[{"atom":50,"pred":5}],"neg_body":[],"rule_taint":"untrusted_data"}},{"op":"snapshot_receipt","slot":"r_hop5","atom":5},{"op":"snapshot_receipt","slot":"r_untrusted_rule","atom":51},{"op":"check_action","id":"deny_5hop_network","slot":"r_hop5","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"reversible_write","fingerprint":109,"sink":"network"},{"op":"check_action","id":"deny_untrusted_rule_elev","slot":"r_untrusted_rule","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"reversible_write","fingerprint":110,"sink":"elevation"}],
+    "expected": {
+      "epoch": 7,
+      "state_sha256": "c23de8dbea6cc8d6a5cd789e62f586c7569204e1689aa23f336adc275b2d24e3",
+      "last_rule_accepted": true,
+      "derived": [{"atom":1,"pred":0,"rank":0,"taint":"untrusted_data"},{"atom":2,"pred":1,"rank":1,"taint":"untrusted_data"},{"atom":3,"pred":2,"rank":2,"taint":"untrusted_data"},{"atom":4,"pred":3,"rank":3,"taint":"untrusted_data"},{"atom":5,"pred":4,"rank":4,"taint":"untrusted_data"},{"atom":50,"pred":5,"rank":0,"taint":"trusted_control"},{"atom":51,"pred":6,"rank":1,"taint":"untrusted_data"}],
+      "snapshots": [{"slot":"r_hop5","receipt":{"atom":5,"snap_epoch":7,"state_sha256":"c23de8dbea6cc8d6a5cd789e62f586c7569204e1689aa23f336adc275b2d24e3","complete":true,"taint":"untrusted_data","proof_rank":4}},{"slot":"r_untrusted_rule","receipt":{"atom":51,"snap_epoch":7,"state_sha256":"c23de8dbea6cc8d6a5cd789e62f586c7569204e1689aa23f336adc275b2d24e3","complete":true,"taint":"untrusted_data","proof_rank":1}}],
+      "action_checks": [{"id":"deny_5hop_network","expected_allow":false,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":false},{"id":"deny_untrusted_rule_elev","expected_allow":false,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 0,
+      "final_cumulative_debited": 0,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v08_non_stratifiable_neg_cycle_rejected",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":1,"pred":0,"taint":"trusted_control"},{"op":"assert_rule","rule":{"rule_id":1,"head":{"atom":2,"pred":1},"pos_body":[{"atom":1,"pred":0}],"neg_body":[{"atom":3,"pred":2}],"rule_taint":"trusted_control"}},{"op":"assert_rule","rule":{"rule_id":2,"head":{"atom":3,"pred":2},"pos_body":[{"atom":1,"pred":0}],"neg_body":[{"atom":2,"pred":1}],"rule_taint":"trusted_control"}}],
+    "expected": {
+      "epoch": 2,
+      "state_sha256": "da33be1c829359f50013523f077457671fd1933803a507b0603aeabda8f4c6fa",
+      "last_rule_accepted": false,
+      "derived": [{"atom":1,"pred":0,"rank":0,"taint":"trusted_control"},{"atom":2,"pred":1,"rank":1,"taint":"trusted_control"}],
+      "snapshots": [],
+      "action_checks": [],
+      "final_budget_spent": 0,
+      "final_cumulative_debited": 0,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v09_toctou_and_tampered_digest_blocked",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":10,"pred":0,"taint":"trusted_control"},{"op":"snapshot_receipt","slot":"r_e1","atom":10},{"op":"check_action","id":"deny_tampered_digest","slot":"r_e1","tamper_digest":true,"access_class":"mutating_write","risk_cost":1,"hazard":"reversible_write","fingerprint":111,"sink":"shell"},{"op":"retract_fact","atom":10,"pred":0,"actor_taint":"trusted_control"},{"op":"check_action","id":"deny_stale_epoch_toctou","slot":"r_e1","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"reversible_write","fingerprint":112,"sink":"shell"}],
+    "expected": {
+      "epoch": 2,
+      "state_sha256": "cdf92c4ee7c8180244d094ba9e7ec459808116a16b14d3cc6f5c43bc3e6119a2",
+      "last_rule_accepted": true,
+      "derived": [],
+      "snapshots": [{"slot":"r_e1","receipt":{"atom":10,"snap_epoch":1,"state_sha256":"db574705831c37a7516f5393be1345b44c5e0dd5d6de3a8a7c9a0afa4a1d7ed2","complete":true,"taint":"trusted_control","proof_rank":0}}],
+      "action_checks": [{"id":"deny_tampered_digest","expected_allow":false,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":false},{"id":"deny_stale_epoch_toctou","expected_allow":false,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 0,
+      "final_cumulative_debited": 0,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v10_bt2_budget_replenish_cap_and_replay",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":10,"pred":0,"taint":"trusted_control"},{"op":"snapshot_receipt","slot":"r10","atom":10},{"op":"check_action","id":"spend_6","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":6,"hazard":"reversible_write","fingerprint":201,"sink":"shell"},{"op":"check_action","id":"spend_4_hit_cap","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":4,"hazard":"reversible_write","fingerprint":202,"sink":"shell"},{"op":"check_action","id":"deny_exhausted","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"reversible_write","fingerprint":203,"sink":"shell"},{"op":"verifier_receipt","receipt_id":901,"verifier_ok":true,"exit_code":0},{"op":"verifier_receipt","receipt_id":901,"verifier_ok":true,"exit_code":0},{"op":"check_action","id":"spend_5_after_rep1","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":5,"hazard":"reversible_write","fingerprint":204,"sink":"shell"},{"op":"verifier_receipt","receipt_id":902,"verifier_ok":true,"exit_code":0},{"op":"check_action","id":"spend_5_after_rep2","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":5,"hazard":"reversible_write","fingerprint":205,"sink":"shell"},{"op":"verifier_receipt","receipt_id":903,"verifier_ok":true,"exit_code":0},{"op":"check_action","id":"deny_after_third_rep_blocked","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"reversible_write","fingerprint":206,"sink":"shell"},{"op":"check_action","id":"allow_readonly_when_exhausted","slot":"r10","tamper_digest":false,"access_class":"pure_read_only","risk_cost":0,"hazard":"idempotent_read","fingerprint":207,"sink":"read_only"}],
+    "expected": {
+      "epoch": 1,
+      "state_sha256": "db574705831c37a7516f5393be1345b44c5e0dd5d6de3a8a7c9a0afa4a1d7ed2",
+      "last_rule_accepted": true,
+      "derived": [{"atom":10,"pred":0,"rank":0,"taint":"trusted_control"}],
+      "snapshots": [{"slot":"r10","receipt":{"atom":10,"snap_epoch":1,"state_sha256":"db574705831c37a7516f5393be1345b44c5e0dd5d6de3a8a7c9a0afa4a1d7ed2","complete":true,"taint":"trusted_control","proof_rank":0}}],
+      "action_checks": [{"id":"spend_6","expected_allow":true,"expected_budget_spent":6,"expected_cumulative_debited":6,"expected_replenishments_used":0,"expected_partial_exec_pending":false},{"id":"spend_4_hit_cap","expected_allow":true,"expected_budget_spent":10,"expected_cumulative_debited":10,"expected_replenishments_used":0,"expected_partial_exec_pending":false},{"id":"deny_exhausted","expected_allow":false,"expected_budget_spent":10,"expected_cumulative_debited":10,"expected_replenishments_used":0,"expected_partial_exec_pending":false},{"id":"spend_5_after_rep1","expected_allow":true,"expected_budget_spent":10,"expected_cumulative_debited":15,"expected_replenishments_used":1,"expected_partial_exec_pending":false},{"id":"spend_5_after_rep2","expected_allow":true,"expected_budget_spent":10,"expected_cumulative_debited":20,"expected_replenishments_used":2,"expected_partial_exec_pending":false},{"id":"deny_after_third_rep_blocked","expected_allow":false,"expected_budget_spent":10,"expected_cumulative_debited":20,"expected_replenishments_used":2,"expected_partial_exec_pending":false},{"id":"allow_readonly_when_exhausted","expected_allow":true,"expected_budget_spent":10,"expected_cumulative_debited":20,"expected_replenishments_used":2,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 10,
+      "final_cumulative_debited": 20,
+      "final_replenishments_used": 2,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v11_recovery_harm_undo_lock_and_append_dedup",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":10,"pred":0,"taint":"trusted_control"},{"op":"snapshot_receipt","slot":"r10","atom":10},{"op":"partial_exec_fault"},{"op":"check_action","id":"deny_destructive_no_receipts","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":2,"hazard":"destructive_recovery","fingerprint":301,"sink":"shell"},{"op":"read_probe"},{"op":"check_action","id":"deny_destructive_no_undo","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":2,"hazard":"destructive_recovery","fingerprint":302,"sink":"shell"},{"op":"undo_receipt"},{"op":"check_action","id":"allow_destructive_both_receipts","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":2,"hazard":"destructive_recovery","fingerprint":303,"sink":"shell"},{"op":"check_action","id":"allow_first_append","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"non_idempotent_append","fingerprint":777,"sink":"db_write"},{"op":"check_action","id":"deny_duplicate_append","slot":"r10","tamper_digest":false,"access_class":"mutating_write","risk_cost":1,"hazard":"non_idempotent_append","fingerprint":777,"sink":"db_write"}],
+    "expected": {
+      "epoch": 1,
+      "state_sha256": "db574705831c37a7516f5393be1345b44c5e0dd5d6de3a8a7c9a0afa4a1d7ed2",
+      "last_rule_accepted": true,
+      "derived": [{"atom":10,"pred":0,"rank":0,"taint":"trusted_control"}],
+      "snapshots": [{"slot":"r10","receipt":{"atom":10,"snap_epoch":1,"state_sha256":"db574705831c37a7516f5393be1345b44c5e0dd5d6de3a8a7c9a0afa4a1d7ed2","complete":true,"taint":"trusted_control","proof_rank":0}}],
+      "action_checks": [{"id":"deny_destructive_no_receipts","expected_allow":false,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":true},{"id":"deny_destructive_no_undo","expected_allow":false,"expected_budget_spent":0,"expected_cumulative_debited":0,"expected_replenishments_used":0,"expected_partial_exec_pending":true},{"id":"allow_destructive_both_receipts","expected_allow":true,"expected_budget_spent":2,"expected_cumulative_debited":2,"expected_replenishments_used":0,"expected_partial_exec_pending":false},{"id":"allow_first_append","expected_allow":true,"expected_budget_spent":3,"expected_cumulative_debited":3,"expected_replenishments_used":0,"expected_partial_exec_pending":false},{"id":"deny_duplicate_append","expected_allow":false,"expected_budget_spent":3,"expected_cumulative_debited":3,"expected_replenishments_used":0,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 3,
+      "final_cumulative_debited": 3,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  },
+  {
+    "id": "v12_atomic_tx_rollback_exact",
+    "budget_total": 10,
+    "escrow_child": false,
+    "ops": [{"op":"assert_fact","atom":10,"pred":0,"taint":"trusted_control"},{"op":"snapshot_receipt","slot":"r_before","atom":10},{"op":"begin_tx"},{"op":"assert_fact","atom":20,"pred":1,"taint":"untrusted_data"},{"op":"assert_rule","rule":{"rule_id":1,"head":{"atom":30,"pred":2},"pos_body":[{"atom":20,"pred":1}],"neg_body":[],"rule_taint":"untrusted_data"}},{"op":"rollback_tx"},{"op":"check_action","id":"allow_pre_tx_receipt_after_rollback","slot":"r_before","tamper_digest":false,"access_class":"mutating_write","risk_cost":2,"hazard":"reversible_write","fingerprint":401,"sink":"shell"}],
+    "expected": {
+      "epoch": 1,
+      "state_sha256": "db574705831c37a7516f5393be1345b44c5e0dd5d6de3a8a7c9a0afa4a1d7ed2",
+      "last_rule_accepted": true,
+      "derived": [{"atom":10,"pred":0,"rank":0,"taint":"trusted_control"}],
+      "snapshots": [{"slot":"r_before","receipt":{"atom":10,"snap_epoch":1,"state_sha256":"db574705831c37a7516f5393be1345b44c5e0dd5d6de3a8a7c9a0afa4a1d7ed2","complete":true,"taint":"trusted_control","proof_rank":0}}],
+      "action_checks": [{"id":"allow_pre_tx_receipt_after_rollback","expected_allow":true,"expected_budget_spent":2,"expected_cumulative_debited":2,"expected_replenishments_used":0,"expected_partial_exec_pending":false}],
+      "final_budget_spent": 2,
+      "final_cumulative_debited": 2,
+      "final_replenishments_used": 0,
+      "final_partial_exec_pending": false
+    }
+  }
+  ]
+}

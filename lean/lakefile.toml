@@ -1,0 +1,34 @@
+name = "DatalogGuard"
+version = "1.0.0"
+defaultTargets = [
+  "DatalogCore",
+  "DRedRetraction",
+  "ProvenanceTaint",
+  "ObligationMonitor",
+  "InhabitationAndRefinement",
+  "VerifyAxioms"
+]
+moreLeanArgs = [
+  "-DwarningAsError=true",
+  "-Dwarn.sorry=true",
+  "-Dlinter.unusedSimpArgs=true",
+  "-Dlinter.unusedVariables=true"
+]
+
+[[lean_lib]]
+name = "DatalogCore"
+
+[[lean_lib]]
+name = "DRedRetraction"
+
+[[lean_lib]]
+name = "ProvenanceTaint"
+
+[[lean_lib]]
+name = "ObligationMonitor"
+
+[[lean_lib]]
+name = "InhabitationAndRefinement"
+
+[[lean_lib]]
+name = "VerifyAxioms"

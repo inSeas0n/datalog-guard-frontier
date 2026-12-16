@@ -1,0 +1,38 @@
+{
+  "title": "DatalogGuard: Proof-Carrying Decremental Datalog & Capability Reference Monitor for Reliable Agentic Data Systems",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "description": "Proof-Carrying Decremental Datalog (DRed) engine and capability reference monitor for reliable agentic data systems, combining a Pure-Init Lean 4.37.0 proof tower, Z3 symbolic laws, a zero-dependency C++20/AVX-512 native library, and a dual-surface Python REPL and MCP JSON-RPC shim. Code is licensed under MIT; formal proofs and golden test vectors are dedicated under CC0-1.0. Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "Datalog",
+    "DRed",
+    "Lean 4",
+    "Z3",
+    "Provenance Semiring",
+    "Capability Security",
+    "Reference Monitor",
+    "Agentic Data Systems",
+    "MCP"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/datalog-guard-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

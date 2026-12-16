@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use DatalogGuard, please cite it using the metadata below."
+title: "DatalogGuard: Proof-Carrying Decremental Datalog & Capability Reference Monitor for Reliable Agentic Data Systems"
+type: software
+version: "1.0.0"
+date-released: "2026-12-16"
+authors:
+  - given-names: "Jordan D."
+    family-names: "Endres"
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+repository-code: "https://github.com/inSeas0n/datalog-guard-frontier"
+url: "https://jordanendres.com"
+license:
+  - MIT
+  - CC0-1.0
+keywords:
+  - datalog
+  - decremental-maintenance
+  - dred
+  - lean4
+  - z3
+  - provenance-semiring
+  - capability-security
+  - agentic-data-systems
+  - mcp
+abstract: >-
+  DatalogGuard is a proof-carrying stratified decremental Datalog (DRed) engine and capability
+  reference monitor for reliable agentic data systems. It unifies well-founded rank-stratified
+  DRed retraction with first-class retractable rule guards, a negation-aware absorbing-taint
+  provenance semiring, epoch-stamped SHA-256 obligation receipts, and a composed BT-2 risk-budget
+  and recovery-harm monitor across a Pure-Init Lean 4.37.0 proof tower, Z3 symbolic laws, a
+  zero-dependency C++20/AVX-512 native engine, and a dual-surface Python REPL and MCP JSON-RPC shim.

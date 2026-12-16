@@ -1,0 +1,40 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "DatalogGuard",
+  "version": "1.0.0",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "description": "Proof-Carrying Decremental Datalog & Capability Reference Monitor for Reliable Agentic Data Systems.",
+  "codeRepository": "https://github.com/inSeas0n/datalog-guard-frontier",
+  "url": "https://jordanendres.com",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "programmingLanguage": [
+    "Lean 4",
+    "C++20",
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com"
+    }
+  ],
+  "keywords": [
+    "datalog",
+    "dred",
+    "lean4",
+    "z3",
+    "provenance",
+    "taint-analysis",
+    "reference-monitor",
+    "agentic-data-systems",
+    "mcp"
+  ]
+}

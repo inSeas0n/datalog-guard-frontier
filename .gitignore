@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+lean/.lake/
+artifacts/build/*.obj
+artifacts/build/*.lib
+artifacts/build/*.exp
+artifacts/build/*.pdb
+artifacts/build/*.dll
+*.obj
+*.exp
+*.lib
+*.pdb
+.DS_Store

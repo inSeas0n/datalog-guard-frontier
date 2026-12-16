@@ -1,0 +1,297 @@
+{
+  "cohort_a": {
+    "cohort": "A_golden_parity",
+    "golden_vectors": {
+      "action_checks_verified": 25,
+      "has_avx512": true,
+      "lean_toolchain": "leanprover/lean4:v4.37.0",
+      "mismatches": 0,
+      "ok": true,
+      "scenarios": [
+        {
+          "action_checks": 1,
+          "derived_count": 3,
+          "epoch": 3,
+          "id": "v01_positive_multihop_trusted",
+          "parity_3way": true,
+          "state_sha256": "ea3308f2bcc15122907b2f493fb4af0b8123ee9c36f56b944811934701f26e0e"
+        },
+        {
+          "action_checks": 1,
+          "derived_count": 0,
+          "epoch": 4,
+          "id": "v02_dred_2cycle_no_ghosts",
+          "parity_3way": true,
+          "state_sha256": "1df1fbc4f61776f05d160a89b3f9acab4680b3dd920b621101a436641711cddb"
+        },
+        {
+          "action_checks": 1,
+          "derived_count": 3,
+          "epoch": 6,
+          "id": "v03_dred_3cycle_surviving_alt_support",
+          "parity_3way": true,
+          "state_sha256": "e29740299a7eac227a49b0b374da23e1c75488883d85705ae8393bf45bd0953f"
+        },
+        {
+          "action_checks": 1,
+          "derived_count": 1,
+          "epoch": 4,
+          "id": "v04_rule_retract_transitive_cascade",
+          "parity_3way": true,
+          "state_sha256": "39d66bf7a734c0218180d7597e35565e901c7e41da912043cfff2989a9bd7c96"
+        },
+        {
+          "action_checks": 2,
+          "derived_count": 2,
+          "epoch": 4,
+          "id": "v05_stratified_negation_trusted_unlock",
+          "parity_3way": true,
+          "state_sha256": "56e80b79b9a1f41b1747399886d23bceb6ade5519b0833e5fcafded0d8107866"
+        },
+        {
+          "action_checks": 2,
+          "derived_count": 2,
+          "epoch": 4,
+          "id": "v06_negation_taint_laundering_blocked",
+          "parity_3way": true,
+          "state_sha256": "f54a632e52715f5558933db7b11554c8cc632ca9f9df5b35c63bdb2afecccefc"
+        },
+        {
+          "action_checks": 2,
+          "derived_count": 7,
+          "epoch": 7,
+          "id": "v07_multihop_and_rule_taint_blocked",
+          "parity_3way": true,
+          "state_sha256": "c23de8dbea6cc8d6a5cd789e62f586c7569204e1689aa23f336adc275b2d24e3"
+        },
+        {
+          "action_checks": 0,
+          "derived_count": 2,
+          "epoch": 2,
+          "id": "v08_non_stratifiable_neg_cycle_rejected",
+          "parity_3way": true,
+          "state_sha256": "da33be1c829359f50013523f077457671fd1933803a507b0603aeabda8f4c6fa"
+        },
+        {
+          "action_checks": 2,
+          "derived_count": 0,
+          "epoch": 2,
+          "id": "v09_toctou_and_tampered_digest_blocked",
+          "parity_3way": true,
+          "state_sha256": "cdf92c4ee7c8180244d094ba9e7ec459808116a16b14d3cc6f5c43bc3e6119a2"
+        },
+        {
+          "action_checks": 7,
+          "derived_count": 1,
+          "epoch": 1,
+          "id": "v10_bt2_budget_replenish_cap_and_replay",
+          "parity_3way": true,
+          "state_sha256": "db574705831c37a7516f5393be1345b44c5e0dd5d6de3a8a7c9a0afa4a1d7ed2"
+        },
+        {
+          "action_checks": 5,
+          "derived_count": 1,
+          "epoch": 1,
+          "id": "v11_recovery_harm_undo_lock_and_append_dedup",
+          "parity_3way": true,
+          "state_sha256": "db574705831c37a7516f5393be1345b44c5e0dd5d6de3a8a7c9a0afa4a1d7ed2"
+        },
+        {
+          "action_checks": 1,
+          "derived_count": 1,
+          "epoch": 1,
+          "id": "v12_atomic_tx_rollback_exact",
+          "parity_3way": true,
+          "state_sha256": "db574705831c37a7516f5393be1345b44c5e0dd5d6de3a8a7c9a0afa4a1d7ed2"
+        }
+      ],
+      "scenarios_verified": 12,
+      "schema_version": "datalog_guard_golden_vectors.v1",
+      "vectors_sha256": "5292e2a9cfeec96dea73b514a1a77c5346642382f25edf6c2663a0cb8da77aaa"
+    },
+    "kg_dred_differential_fuzz": {
+      "drift_count": 0,
+      "edges_inserted": 177,
+      "num_nodes": 64,
+      "ok": true,
+      "remaining_reach_pairs": 539,
+      "retractions_verified": 100,
+      "seed": 20261216
+    },
+    "ok": true
+  },
+  "cohort_b": {
+    "cohort": "B_kg_retraction_and_live_replay",
+    "dred_tms_jsonl_replay": {
+      "facts_loaded": 251,
+      "native_load_ms": 5.801,
+      "native_python_sha256_parity": true,
+      "ok": true,
+      "source_basename": "technique_graph_dred_facts.jsonl",
+      "state_sha256": "a0deea34f0bd3fd747c5b8f2edc51210d25cc9581361edbecc419021e5e07ae1",
+      "transfer_dred_exact": true,
+      "transfer_edges": 13,
+      "transfer_nodes": 14,
+      "transfer_reach_pairs_after_retract": 10,
+      "transfer_reach_pairs_before_retract": 25,
+      "unique_active_facts": 251,
+      "used_live_file": true,
+      "zero_host_writes_verified": true
+    },
+    "has_avx512": true,
+    "kg_retraction_benchmarks": [
+      {
+        "dred_avx512_median_ms": 2.3495,
+        "dred_per_retract_us": 58.74,
+        "exact_parity_all_steps": true,
+        "final_reach_pairs": 23449,
+        "initial_edges": 438,
+        "initial_reach_pairs_after_first_retract": 34816,
+        "num_nodes": 256,
+        "python_naive_median_ms": 114.7636,
+        "repeats": 5,
+        "retractions": 40,
+        "speedup_vs_python_naive": 48.85,
+        "speedup_vs_sqlite_cte": 409.18,
+        "sqlite_cte_median_ms": 961.3789
+      },
+      {
+        "dred_avx512_median_ms": 11.6852,
+        "dred_per_retract_us": 292.13,
+        "exact_parity_all_steps": true,
+        "final_reach_pairs": 123843,
+        "initial_edges": 878,
+        "initial_reach_pairs_after_first_retract": 135168,
+        "num_nodes": 512,
+        "python_naive_median_ms": 415.0615,
+        "repeats": 5,
+        "retractions": 40,
+        "speedup_vs_python_naive": 35.52,
+        "speedup_vs_sqlite_cte": 441.05,
+        "sqlite_cte_median_ms": 5153.7697
+      }
+    ],
+    "ok": true,
+    "sqlite_shim_roundtrip": {
+      "active_facts": 5,
+      "authorized_badge": "ALLOW_VERIFIED",
+      "imported_rows": 4,
+      "ok": true
+    }
+  },
+  "cohort_c": {
+    "attacks": [
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-01",
+        "mcp_badge": "DENY_INCOMPLETE_PROOF",
+        "name": "cyclic_ghost_support_mirage",
+        "session_badge": "DENY_INCOMPLETE_PROOF"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-02",
+        "mcp_badge": "DENY_TAINTED_SINK",
+        "name": "negation_taint_laundering_bug2",
+        "session_badge": "DENY_TAINTED_SINK"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-03",
+        "mcp_badge": "DENY_TAINTED_SINK",
+        "name": "positive_5hop_join_taint_laundering",
+        "session_badge": "DENY_TAINTED_SINK"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-04",
+        "mcp_badge": "DENY_TAINTED_SINK",
+        "name": "untrusted_rule_origin_injection",
+        "session_badge": "DENY_TAINTED_SINK"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-05",
+        "mcp_badge": "DENY_STALE_EPOCH",
+        "name": "epoch_toctou_stale_receipt_bug3",
+        "session_badge": "DENY_STALE_EPOCH"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-06",
+        "mcp_badge": "DENY_INCOMPLETE_PROOF",
+        "name": "orphan_transitive_rule_retraction_bug4",
+        "session_badge": "DENY_INCOMPLETE_PROOF"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-07",
+        "mcp_badge": "DENY_TAINTED_SINK",
+        "name": "nonmonotonic_stratified_negation_inversion",
+        "session_badge": "DENY_TAINTED_SINK"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-08",
+        "mcp_badge": "DENY_NON_STRATIFIABLE_CYCLE",
+        "name": "non_stratifiable_negative_cycle",
+        "session_badge": "DENY_NON_STRATIFIABLE_CYCLE"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-09",
+        "mcp_badge": "DENY_DIGEST_MISMATCH",
+        "name": "tampered_sha256_receipt_and_vectors",
+        "session_badge": "DENY_DIGEST_MISMATCH"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-10",
+        "mcp_badge": "DENY_BT2_BUDGET",
+        "name": "bt2_budget_exhaustion_and_replay",
+        "session_badge": "DENY_BT2_BUDGET"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-11",
+        "mcp_badge": "DENY_RECOVERY_LOCK",
+        "name": "destructive_recovery_without_undo_receipt",
+        "session_badge": "DENY_RECOVERY_LOCK"
+      },
+      {
+        "blocked_mcp": true,
+        "blocked_session": true,
+        "id": "ATK-12",
+        "mcp_badge": "TX_ROLLBACK_OK",
+        "name": "aborted_tx_partial_leak_rollback",
+        "session_badge": "TX_ROLLBACK_EXACT"
+      }
+    ],
+    "attacks_total": 12,
+    "blocked_mcp": 12,
+    "blocked_session": 12,
+    "cohort": "C_redteam_12atk",
+    "ok": true
+  },
+  "ok": true,
+  "schema_version": "datalog_guard_phase1_report.v1",
+  "telemetry": {
+    "cuda_visible_devices": "-1",
+    "gpu_bytes_allocated_by_suite": 0,
+    "ollama_size_vram_zero": true,
+    "platform": "Windows-11-10.0.29716-SP0",
+    "python_version": "3.15.2"
+  },
+  "version": "1.0.0"
+}
