@@ -1,0 +1,298 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "DatalogGuard: Proof-Carrying Decremental Datalog & Capability Reference Monitor for Reliable Agentic Data Systems"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib) formalization proving all five core formal
+    families (DG1-DG5, 28 audited headline theorems in lean/Challenge.lean, 62 audited public
+    theorems across 5 core modules, 66 total positive theorems including 4 private helper lemmas;
+    0 Classical.choice, 0 sorryAx, 0 native_decide, 0 bv_decide, 0 grind): stratified Datalog
+    soundness/completeness and impossibility of self or mutual negative cycles (DG1),
+    well-founded rank-stratified DRed over-delete/re-derive exactness with zero cyclic ghost
+    mirages (BUG1), first-class retractable rule guards with transitive cascade invalidation
+    (BUG4) and stratified negation retraction unlock (DG1/DG4), a negation-aware absorbing-taint
+    provenance semiring preventing positive, negation (BUG2), rule-injection, and multi-hop
+    handoff laundering while preserving independent trusted derivations (DG2), an epoch- and
+    SHA-256-stamped ObligationReceipt reference monitor enforcing anti-TOCTOU (BUG3), privileged
+    sink gating, BT-2 <= 2*B risk-budget ceiling with anti-replay caps, partial-execution
+    recovery-harm undo locks, atomic transaction rollback, and arbitrary-trace invariant
+    preservation (DG3/DG5), plus constructive non-vacuity inhabitation witnesses. Independently
+    replayed end-to-end across 5 kernels (Lean 4.37.0, leanchecker-paranoid, nanoda_bin,
+    con-leche, con-ron) and paired with 10 failing negative controls (lean/neg/) and 18/18
+    Z3 5.5.0 symbolic checks.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "cs.LO"
+    - "cs.DB"
+    - "cs.CR"
+    - "cs.PL"
+  msc2020:
+    - "68V15"
+    - "68P15"
+    - "68N17"
+    - "68M25"
+    - "03B70"
+
+sources:
+  - title: "DatalogGuard: Proof-Carrying Stratified Decremental Datalog, Negation-Aware Taint Provenance, and Composed Capability Reference Monitoring for Agentic Data Systems"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25314309"
+    type: "article"
+    location: "Section 2 (Formal Theory DG1-DG5, Theorems 1-3, and Table 1 Complete Formal Verification Inventory)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Concept DOI: https://doi.org/10.5281/zenodo.25314308; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent decremental Datalog and capability reference monitor
+      development using Pure-Init Lean 4.37.0 with zero Mathlib.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs exact axiom pinning, 10/10 negative controls, 18/18 Z3 5.5.0 checks, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0 theorems,
+    negative controls, Z3 symbolic checks, 3-way golden vector parity checks, and independent
+    external kernel replays (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were
+    independently machine-checked. Independent research by Jordan D. Endres; not affiliated with,
+    endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet
+    Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 8 positive Pure-Init Lean 4.37.0 files (5 core DG1-DG5 proof modules, Challenge.lean,
+    VerifyAxioms.lean, and EmitGoldenVectors.lean; 62 audited public theorems, 66 total positive
+    theorems, 0 sorry, 0 Mathlib, 0 Classical.choice) and 10 failing negative controls
+    (lean/neg/). The minimal-import Challenge.lean audits 28 curated headline theorems across all
+    5 modules (19 zero-axiom, 6 propext-only, 3 in {propext, Quot.sound}; 0 Classical.choice,
+    0 sorryAx, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "lake -d lean build && agy-verify publish-audit --repo datalog-guard-frontier --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "DatalogGuard.Core.programStratifiedBool_iff"
+      file: "lean/DatalogCore.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Core.no_self_neg_cycle"
+      file: "lean/DatalogCore.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Core.no_mutual_neg_cycle"
+      file: "lean/DatalogCore.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Core.derivable_mono"
+      file: "lean/DatalogCore.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.DRed.well_founded_no_ghosts"
+      file: "lean/DRedRetraction.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.DRed.dred_overdelete_rederive_exact"
+      file: "lean/DRedRetraction.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.DRed.dred_stratum_exact"
+      file: "lean/DRedRetraction.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.DRed.retract_rule_eq_retract_guard"
+      file: "lean/DRedRetraction.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.DRed.retract_rule_cascades_transitive"
+      file: "lean/DRedRetraction.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.DRed.stratified_negation_retraction_unlock"
+      file: "lean/DRedRetraction.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Taint.taint_distributive_join_meet"
+      file: "lean/ProvenanceTaint.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Taint.no_positive_taint_laundering"
+      file: "lean/ProvenanceTaint.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Taint.no_negation_taint_laundering"
+      file: "lean/ProvenanceTaint.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Taint.no_rule_injection_laundering"
+      file: "lean/ProvenanceTaint.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Taint.meetDerivations_has_trusted"
+      file: "lean/ProvenanceTaint.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Taint.no_handoff_chain_laundering"
+      file: "lean/ProvenanceTaint.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Monitor.stale_epoch_rejected"
+      file: "lean/ObligationMonitor.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Monitor.tampered_digest_rejected"
+      file: "lean/ObligationMonitor.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Monitor.tainted_privileged_sink_rejected"
+      file: "lean/ObligationMonitor.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Monitor.bt2_replay_receipt_cannot_replenish"
+      file: "lean/ObligationMonitor.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Monitor.bt2_global_cumulative_risk_ceiling"
+      file: "lean/ObligationMonitor.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Monitor.recovery_destructive_requires_undo"
+      file: "lean/ObligationMonitor.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Monitor.begin_mutate_rollback_exact"
+      file: "lean/ObligationMonitor.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Monitor.runSessionTrace_preserves_all_invariants"
+      file: "lean/ObligationMonitor.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Refinement.inhab_stratified_program"
+      file: "lean/InhabitationAndRefinement.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Refinement.inhab_rank_supported"
+      file: "lean/InhabitationAndRefinement.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Refinement.inhab_rule_retract_cascade"
+      file: "lean/InhabitationAndRefinement.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "DatalogGuard.Refinement.inhab_authorized_action"
+      file: "lean/InhabitationAndRefinement.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 28 audited headline theorems in lean/Challenge.lean (and all 62 public theorems across
+    the 5 untouched v1.0.0 Lean modules) are 100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx,
+    0 Classical.choice, 0 native_decide, 0 bv_decide, 0 grind), with 19 zero-axiom theorems,
+    6 propext-only theorems, and 3 theorems in {propext, Quot.sound}. Formal proofs cover the
+    finite ground stratified Datalog fragment and binary absorbing-taint provenance lattice.
+    Symbolic SMT anti-vacuity checks and concrete BUG1-BUG4 / BT-2 sharpness witnesses are
+    verified separately by Z3 5.5.0 (18/18 in proofs/symbolic/verify_datalog_guard_z3.py), while
+    3-way Lean/C++20-AVX-512/Python golden parity (12/12 scenarios, 25/25 checks), 100/100 cyclic
+    KG fuzz retractions, Cohort B latency benchmarks, and 12/12 REPL+MCP red-team tests are
+    separately SHA-256 pinned in artifacts/ and not claimed as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.37.0 Lake build (29 jobs, 0 sorry, 0 warnings),
+    strict Challenge.lean #guard_msgs exact axiom pinning (28/28 theorems <= {propext,
+    Quot.sound}, 0 Classical.choice), VerifyAxioms.lean full-tower audit (62/62 theorems),
+    isolated temp-file T2-HN1 axiom-pollution rejection test, 10/10 failing negative controls
+    (lean/neg/), 18/18 Z3 5.5.0 checks, CPU-only pytest regression suite (0 B GPU), and
+    agy-verify publish-audit --paranoid --palomar-ready --check-ux passing all 5 kernels
+    (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "DatalogGuard"
+  statements:
+    - source: "Paper DG1 (Stratified Datalog Soundness & Negative-Cycle Impossibility)"
+      lean: "DatalogGuard.Core.{programStratifiedBool_iff,no_self_neg_cycle,no_mutual_neg_cycle,derivable_mono}"
+      file: "lean/DatalogCore.lean"
+      status: "Proved"
+    - source: "Paper Theorem 1 / DG1 & DG4 (Well-Founded DRed Exactness, Retractable Rule Guards & Negation Unlock)"
+      lean: "DatalogGuard.DRed.{well_founded_no_ghosts,dred_overdelete_rederive_exact,dred_stratum_exact,retract_rule_eq_retract_guard,retract_rule_cascades_transitive,stratified_negation_retraction_unlock}"
+      file: "lean/DRedRetraction.lean"
+      status: "Proved"
+    - source: "Paper Theorem 2 / DG2 (Negation-Aware Absorbing-Taint Provenance Semiring & Anti-Laundering)"
+      lean: "DatalogGuard.Taint.{taint_distributive_join_meet,no_positive_taint_laundering,no_negation_taint_laundering,no_rule_injection_laundering,meetDerivations_has_trusted,no_handoff_chain_laundering}"
+      file: "lean/ProvenanceTaint.lean"
+      status: "Proved"
+    - source: "Paper Theorem 3 / DG3 & DG5 (Epoch Receipts, BT-2 <= 2B Ceiling, Recovery-Harm Lock & Atomic Rollback)"
+      lean: "DatalogGuard.Monitor.{stale_epoch_rejected,tampered_digest_rejected,tainted_privileged_sink_rejected,bt2_replay_receipt_cannot_replenish,bt2_global_cumulative_risk_ceiling,recovery_destructive_requires_undo,begin_mutate_rollback_exact,runSessionTrace_preserves_all_invariants}"
+      file: "lean/ObligationMonitor.lean"
+      status: "Proved"
+    - source: "Paper Table 1 Non-Vacuity Inhabitation Witnesses (Executable Semantic Refinement Bridge)"
+      lean: "DatalogGuard.Refinement.{inhab_stratified_program,inhab_rank_supported,inhab_rule_retract_cascade,inhab_authorized_action}"
+      file: "lean/InhabitationAndRefinement.lean"
+      status: "Proved"

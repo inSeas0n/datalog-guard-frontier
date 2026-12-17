@@ -6,6 +6,7 @@ defaultTargets = [
   "ProvenanceTaint",
   "ObligationMonitor",
   "InhabitationAndRefinement",
+  "Challenge",
   "VerifyAxioms"
 ]
 moreLeanArgs = [
@@ -29,6 +30,9 @@ name = "ObligationMonitor"
 
 [[lean_lib]]
 name = "InhabitationAndRefinement"
+
+[[lean_lib]]
+name = "Challenge"
 
 [[lean_lib]]
 name = "VerifyAxioms"

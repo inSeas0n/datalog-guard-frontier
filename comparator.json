@@ -1,0 +1,71 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "InhabitationAndRefinement",
+  "theorem_names": [
+    "DatalogGuard.Core.programStratifiedBool_iff",
+    "DatalogGuard.Core.no_self_neg_cycle",
+    "DatalogGuard.Core.no_mutual_neg_cycle",
+    "DatalogGuard.Core.derivable_mono",
+    "DatalogGuard.DRed.well_founded_no_ghosts",
+    "DatalogGuard.DRed.dred_overdelete_rederive_exact",
+    "DatalogGuard.DRed.dred_stratum_exact",
+    "DatalogGuard.DRed.retract_rule_eq_retract_guard",
+    "DatalogGuard.DRed.retract_rule_cascades_transitive",
+    "DatalogGuard.DRed.stratified_negation_retraction_unlock",
+    "DatalogGuard.Taint.taint_distributive_join_meet",
+    "DatalogGuard.Taint.no_positive_taint_laundering",
+    "DatalogGuard.Taint.no_negation_taint_laundering",
+    "DatalogGuard.Taint.no_rule_injection_laundering",
+    "DatalogGuard.Taint.meetDerivations_has_trusted",
+    "DatalogGuard.Taint.no_handoff_chain_laundering",
+    "DatalogGuard.Monitor.stale_epoch_rejected",
+    "DatalogGuard.Monitor.tampered_digest_rejected",
+    "DatalogGuard.Monitor.tainted_privileged_sink_rejected",
+    "DatalogGuard.Monitor.bt2_replay_receipt_cannot_replenish",
+    "DatalogGuard.Monitor.bt2_global_cumulative_risk_ceiling",
+    "DatalogGuard.Monitor.recovery_destructive_requires_undo",
+    "DatalogGuard.Monitor.begin_mutate_rollback_exact",
+    "DatalogGuard.Monitor.runSessionTrace_preserves_all_invariants",
+    "DatalogGuard.Refinement.inhab_stratified_program",
+    "DatalogGuard.Refinement.inhab_rank_supported",
+    "DatalogGuard.Refinement.inhab_rule_retract_cascade",
+    "DatalogGuard.Refinement.inhab_authorized_action"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "8bc4643105510eb53c2c99162b7005384033e19c2d0812a78b07f8a406c57077",
+  "file_sha256": {
+    "lean/Challenge.lean": "291577ac8ab32d35c4b6665f3483ba83c79b5454ec663849fe1184977f523151",
+    "lean/DatalogCore.lean": "3677e81fbb67486e7ad9141f95222260c5a5232caf6ebfaf82f743d6d40efff3",
+    "lean/DRedRetraction.lean": "ea9a670fdceaf666e1ff2a6a2d3cd4e749b73c41a470deb80389fdd37fd6fe23",
+    "lean/ProvenanceTaint.lean": "6972e5e56e0a510f58573d063cffaabdc703999ec366c14cd13896676123bda0",
+    "lean/ObligationMonitor.lean": "f60c065a3c9ff7b401ee2366624fc8e5fe4930e9bb10bb203c2d2edf36f37864",
+    "lean/InhabitationAndRefinement.lean": "a2dab071fa49e975f261777996c25baa90a0789add11aace9acc25bc20342d89",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "2fe413a0f71e4d8a1e9a052c9c670525afdbb216cf8592a0545b908865f17ce3",
+    "lean/lake-manifest.json": "3fd652a2979b253dfe65ba09b4711ef2898e656f7b5e0e03a636c01e4e9565d7"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 28,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 Classical.choice, 0 native_decide; 19 zero-axiom, 6 propext-only, 3 <= {propext, Quot.sound}); full NDJSON export of all 28 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo datalog-guard-frontier --paranoid --palomar-ready --pretty"
+  }
+}
