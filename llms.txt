@@ -1,6 +1,7 @@
 # datalog-guard-frontier (v1.0.0) — Machine Discovery Card (llms.txt)
 # Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
 # Repo: https://github.com/inSeas0n/datalog-guard-frontier | Showcase: https://jordanendres.com/constellation
+# Version DOI: https://doi.org/10.5281/zenodo.25314309 | Concept DOI: https://doi.org/10.5281/zenodo.25314308
 # Pillar: Pillar III (Formal Verification, Synthesis & Tooling) | Sub-Track: E-Graphs, Data, Prob & Tools (`egraphs-data-prob-tools`)
 # Licenses: MIT (code), CC0-1.0 (proofs & golden vectors)
 # Epistemic Tiers: LEAN_KERNEL, Z3_SMT, EXACT_INTEGER, EMPIRICAL_BENCH
