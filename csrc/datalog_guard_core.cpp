@@ -1146,7 +1146,7 @@ DG_API int32_t dg_session_verifier_receipt(
     if (!s) return 0;
     BT2State& bt2 = s->cur.bt2;
     const uint64_t eff_max = eff_max_replenishments(bt2);
-    const uint64_t delta = std::min(bt2.budget_spent, bt2.budget_total / 2ull);
+    const uint64_t delta = std::min<uint64_t>(bt2.budget_spent, bt2.budget_total / 2ull);
     if (receipt_id == 0 || verifier_ok == 0 || exit_code != 0 || bt2.escrow_child ||
         bt2.budget_total == 0 || bt2.budget_spent == 0 ||
         bt2.replenishments_used >= eff_max || bt2.seen_receipts.contains(receipt_id) ||

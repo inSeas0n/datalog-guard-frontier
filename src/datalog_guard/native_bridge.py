@@ -101,19 +101,25 @@ def build_native_dll(repo_root: Path | None = None) -> Path:
         vcvars = next((p for p in vcvars_candidates if p.is_file()), None)
         if vcvars is None:
             raise RuntimeError("VS 2022 vcvars64.bat not found")
-        cmd_str = (
-            f'"{vcvars}" >nul && '
+        bat_path = out_dir / "_build_datalog_guard.bat"
+        bat_path.write_text(
+            "@echo off\n"
+            f'call "{vcvars}" >nul\n'
             f'cl /nologo /O2 /arch:AVX512 /fp:precise /std:c++20 /LD /W3 '
-            f'/Fo:"{obj_path}" "{src}" /Fe:"{dll_path}"'
-        )
-        res = subprocess.run(
-            ["cmd", "/c", cmd_str],
-            cwd=str(root),
-            capture_output=True,
-            text=True,
+            f'/Fo:"{obj_path}" "{src}" /Fe:"{dll_path}"\n',
             encoding="utf-8",
-            check=False,
         )
+        try:
+            res = subprocess.run(
+                ["cmd", "/c", str(bat_path)],
+                cwd=str(root),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=False,
+            )
+        finally:
+            bat_path.unlink(missing_ok=True)
         if res.returncode != 0:
             raise RuntimeError(f"MSVC build failed (rc={res.returncode}):\n{res.stdout}\n{res.stderr}")
         return dll_path
