@@ -1,3 +1,15 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="datalog-guard-frontier — Verified Results Overview" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
+
+<!-- fleet:constellation:start -->
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal & Tools](https://jordanendres.com/systems#math-abstract) · `E-Graphs, Data, Prob & Tools` · Related: [`dred-egglog`](https://github.com/inSeas0n/dred-egglog) · [`sqlcert-frontier`](https://github.com/inSeas0n/sqlcert-frontier) · [`eqabscert-frontier`](https://github.com/inSeas0n/eqabscert-frontier) · [`Engram`](https://github.com/inSeas0n/Engram) · [Agent Index](llms.txt) · [Full Catalog](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
+<!-- fleet:constellation:end -->
+
 # DatalogGuard (`v1.0.0`)
 
 **Proof-Carrying Decremental Datalog & Capability Reference Monitor for Reliable Agentic Data Systems**
