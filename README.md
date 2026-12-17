@@ -10,6 +10,8 @@
 > **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal & Tools](https://jordanendres.com/systems#math-abstract) · `E-Graphs, Data, Prob & Tools` · Related: [`dred-egglog`](https://github.com/inSeas0n/dred-egglog) · [`sqlcert-frontier`](https://github.com/inSeas0n/sqlcert-frontier) · [`eqabscert-frontier`](https://github.com/inSeas0n/eqabscert-frontier) · [`Engram`](https://github.com/inSeas0n/Engram) · [Agent Index](llms.txt) · [Full Catalog](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
+> **Preprint (7 pp, CC-BY-4.0):** [Monograph & BibTeX](https://jordanendres.com/papers/datalog-guard-frontier) · [Preprint PDF](https://jordanendres.com/papers/datalog-guard-frontier.pdf) · TeX in [`paper/`](paper/main.tex)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25314309.svg)](https://doi.org/10.5281/zenodo.25314309)
 
 # DatalogGuard (`v1.0.0`)

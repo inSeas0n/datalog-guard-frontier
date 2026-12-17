@@ -1,0 +1,348 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\jdCategory{DECREMENTAL DATALOG \& CAPABILITY REFERENCE MONITORING}
+\jdVersion{v1.0.0}
+\jdDate{December 16, 2026}
+\jdVerify{62 Lean~4.37.0 Thms $\cdot$ 10 Neg.\ Controls $\cdot$ 18/18 Z3}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{441.05$\times$ vs.\ SQLite CTE $\cdot$ 100/100 Fuzz $\cdot$ 12/12 Red-Team}
+\jdRunningTitle{DatalogGuard: Proof-Carrying Decremental Datalog \& Capability Monitor}
+\jdRepo{https://github.com/inSeas0n/datalog-guard-frontier}{github.com/inSeas0n/datalog-guard-frontier}
+\jdDoi{https://doi.org/10.5281/zenodo.25314309}{10.5281/zenodo.25314309}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdTitle{DatalogGuard: Proof-Carrying Stratified Decremental Datalog, Negation-Aware Taint Provenance, and Composed Capability Reference Monitoring for Agentic Data Systems}
+\jdSummary{Autonomous tool-using agents increasingly maintain mutable symbolic state---knowledge graphs, authorization policies, and execution receipts---inside dynamic Datalog engines rather than raw prompt contexts. Yet naive incremental maintenance and ad-hoc policy checks suffer four coupled formal failures: cyclic derivations leave behind self-supporting ghost facts upon base-edge retraction (\texttt{BUG1}); untrusted inputs launder taint through negated premises or dynamically injected rules (\texttt{BUG2}); time-of-check-to-time-of-use (TOCTOU) races authorize privileged sinks against stale epochs (\texttt{BUG3}); and retracting a dynamic rule leaves orphaned transitive views intact (\texttt{BUG4}). Here we present \textbf{DatalogGuard} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying stratified decremental Datalog (\texttt{DRed}) engine and capability reference monitor unifying well-founded derivation-rank retraction, first-class retractable rule guards (\texttt{rule\_active}), a negation-aware absorbing-taint provenance semiring, epoch- and FIPS~180-4 SHA-256-stamped \texttt{ObligationReceipt} tokens, and a composed \texttt{BT-2} risk-budget ($\le 2B$) plus recovery-harm undo lock. A five-module Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{62/62} audited theorems, \texttt{44} zero-axiom, \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Classical.choice}, \texttt{10/10} failing negative controls) paired with \texttt{18/18} Z3~\texttt{5.5.0} symbolic laws and witnesses establishes exact semantic refinement across Lean~4.37.0, a zero-dependency C++20/\texttt{AVX-512F} native engine, and a pure-Python reference mirror (\texttt{12/12} golden scenarios, \texttt{25/25} action checks, \texttt{0} mismatches; \texttt{100/100} cyclic knowledge-graph fuzz retractions with \texttt{0} drift). On AMD Ryzen~7 9800X3D, \textbf{DatalogGuard}'s \texttt{AVX-512F} \texttt{DRed} engine outperforms SQLite3 recursive CTEs by \textbf{$409.18\times$} at $N=256$ ($2.35\,\mathrm{ms}$ vs.\ $961.38\,\mathrm{ms}$) and \textbf{$441.05\times$} at $N=512$ ($11.69\,\mathrm{ms}$ vs.\ $5{,}153.77\,\mathrm{ms}$), beats naive Python BFS by $48.85\times$--$35.52\times$, replays \texttt{251} live read-only \texttt{dred-tms} JSONL facts with \texttt{100\%} SHA-256 parity ($5.80\,\mathrm{ms}$), and blocks \texttt{12/12} adversarial red-team attacks across both the Python REPL (\texttt{DatalogSession}) and MCP JSON-RPC~2.0 server.}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\naturefullwidth]{assets/fig1_datalog_guard_hybrid.pdf}
+  \jdcaptiontwo{Well-founded stratified DRed architecture, dynamic knowledge-graph retraction latency, and paired C++20/AVX-512 speedups.}{\textbf{a}, Nano Banana~3 studio plate of a faceted geodesic derivation lattice surrounding an iridescent hexagonal capability guard flowing into the three-stage \textbf{DatalogGuard} pipeline: well-founded rank-stratified \texttt{DRed} with first-class retractable rule guards (\texttt{rule\_active}) and \texttt{AVX-512F} bitset kernels ($441.1\times$ vs.\ SQLite recursive CTE); negation-aware absorbing-taint provenance semiring coupled with epoch- and SHA-256-stamped \texttt{ObligationReceipt} enforcement, \texttt{BT-2} $\le 2B$ risk ceiling, and recovery-harm undo locking; and 3-way semantic refinement anchored by \texttt{62} Pure-\texttt{Init} Lean~4.37.0 theorems, \texttt{10} failing negative controls, \texttt{18/18} Z3 checks, \texttt{12/12} golden scenarios, and \texttt{12/12} red-team blocks. \textbf{b}, Cohort~B dynamic knowledge-graph retraction sweeps (median of 5 repeats, 40 edge retractions + reachability queries per sweep, exact reachability-pair parity): \textbf{DatalogGuard} executes in $2.35\,\mathrm{ms}$ ($N=256$, 438 edges) and $11.69\,\mathrm{ms}$ ($N=512$, 878 edges), orders of magnitude below naive Python BFS ($114.8\,\mathrm{ms}$ / $415.1\,\mathrm{ms}$) and SQLite3 recursive CTEs ($961.4\,\mathrm{ms}$ / $5{,}153.8\,\mathrm{ms}$). \textbf{c}, Paired speedup ratios over SQLite3 recursive CTEs ($441.1\times$ at $N=512$, $409.2\times$ at $N=256$) and naive Python BFS ($48.9\times$ / $35.5\times$) at strictly \texttt{0~B} GPU.}
+  \label{fig:dg_hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Why Agentic Datalog Needs Formal Retraction and Provenance Guards}
+\label{sec:intro}
+% ============================================================================
+
+Equipping language-model agents with a persistent, queryable dynamic Datalog knowledge base---caching structured relations rather than stuffing ephemeral reasoning chains into prompts \cite{delima2026dynamicdatalog}---addresses context-window decay and enables compositional multi-hop reasoning. Yet deploying dynamic Datalog inside reliable agentic data systems \cite{zhang2026agenticdata} that invoke privileged external tools (\texttt{shell}, \texttt{network}, \texttt{db\_write}, \texttt{elevation}) exposes four acute soundness and security hazards:
+
+\begin{enumerate}
+  \item \textbf{Cyclic ghost-support mirages (\texttt{BUG1}):} Naive reference-counting incremental maintenance fails catastrophically on cyclic knowledge graphs ($a \to b \to a$). When the sole grounded root edge into a cycle is retracted, mutual cycle edges sustain each other's derivation counts $> 0$, leaving phantom derived facts permanently alive in memory even though they no longer belong to the least fixpoint.
+  \item \textbf{Negation and rule-injection taint laundering (\texttt{BUG2}):} Standard positive provenance semirings \cite{green2007provenance} propagate untrusted taint along positive join premises, yet fail to track taint flowing through \emph{stratified negation} ($\neg q$) or dynamically inserted rules. An attacker who retracts or mutates a lower-stratum guard predicate $q$ (e.g., an untrusted revocation or blocklist record) can unlock a positive upper-stratum authorization rule while falsely stamping the resulting derivation as \texttt{trusted}.
+  \item \textbf{Epoch TOCTOU and tampered receipts (\texttt{BUG3}):} Authorizing a privileged tool call using an unstamped query result allows an interleaving mutation to invalidate the precondition between query evaluation and sink invocation.
+  \item \textbf{Orphan transitive views and unguarded causal recovery (\texttt{BUG4}):} Retracting a dynamic policy rule without cascading invalidation leaves downstream transitive capabilities active; conversely, retrying a destructive action after a partial execution fault without a fresh read probe and explicit undo receipt causes irreversible double-execution harm \cite{pccr2026causalrepair}.
+\end{enumerate}
+
+\textbf{DatalogGuard} (\texttt{v1.0.0}) closes every one of these gaps inside a single strictly CPU-only (\texttt{0~B} GPU) proof-carrying architecture (Fig.~\ref{fig:dg_hero} and Fig.~\ref{fig:dg_arch}):
+\begin{itemize}
+  \item \textbf{Pure-\texttt{Init} Lean~4.37.0 Proof Tower \& Z3 Laws:} Five standalone \texttt{Init}-only Lean~4.37.0 modules (\texttt{62/62} audited theorems, \texttt{44} zero-axiom, \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Classical.choice}) plus \texttt{10/10} failing kernel-elaboration negative controls (\texttt{rc=1}) and \texttt{18/18} Z3~\texttt{5.5.0} symbolic laws and concrete bug witnesses (\texttt{BUG1}--\texttt{BUG4}, stratification impossibility, \texttt{BT-2} sharpness).
+  \item \textbf{3-Way Executable Semantic Refinement:} Lean-emitted golden scenarios (\texttt{12/12} scenarios, \texttt{25/25} action decisions, FIPS~180-4 SHA-256 digests) match a zero-dependency C++20/\texttt{AVX-512F} native engine and a pure-Python reference engine with \texttt{0} mismatches, reinforced by \texttt{100/100} cyclic knowledge-graph fuzz retractions (\texttt{0} drift).
+  \item \textbf{Sub-Millisecond \texttt{AVX-512F} \texttt{DRed} \& Dual-Surface Capability Monitor:} Up to \textbf{$441.05\times$} faster than SQLite3 recursive CTEs ($11.69\,\mathrm{ms}$ vs.\ $5{,}153.77\,\mathrm{ms}$ at $N=512$), live read-only replay of \texttt{251} \texttt{dred-tms} JSONL facts ($5.80\,\mathrm{ms}$, \texttt{100\%} SHA-256 parity), and \texttt{12/12} adversarial red-team attacks blocked fail-closed across both \texttt{DatalogSession} (Python REPL) and \texttt{DatalogGuardMCPServer} (MCP JSON-RPC~2.0).
+\end{itemize}
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=stealth, line width=0.8pt]
+  \node[draw=GRBorder, fill=GRMist, rounded corners=3pt, text width=2.55cm, align=center, inner sep=5.5pt] (mut) at (0, 0)
+    {\sffamily\footnotesize\bfseries Fact / Rule Stream\\[-1pt]\scriptsize Assert / Retract Facts\\[-1pt]\scriptsize Guarded \texttt{rule\_active}\\[-1pt]\scriptsize Atomic TX Snapshots};
+
+  \node[draw=GRBlue, fill=GRBlueSoft, rounded corners=3pt, text width=3.35cm, align=center, inner sep=5.5pt] (dred) at (3.95, 0)
+    {\sffamily\footnotesize\bfseries Stratified \texttt{DRed} Core\\[-1pt]\scriptsize Bellman--Ford Stratification\\[-1pt]\scriptsize Phase 1 Over-Delete (AVX-512)\\[-1pt]\scriptsize Phase 2/3 Rank Re-Derive};
+
+  \node[draw=GRGreen, fill=AGGreenSoft, rounded corners=3pt, text width=4.05cm, align=center, inner sep=6pt] (mon) at (8.7, 0)
+    {\sffamily\footnotesize\bfseries\color{AGGreenInk} Taint Semiring \& Capability Monitor\\[-1pt]\scriptsize\color{GRBody} Negation-Aware Absorbing Taint\\[-1pt]\scriptsize\color{GRBody} Epoch + SHA-256 \texttt{ObligationReceipt}\\[-1pt]\scriptsize\color{GRBody} \texttt{BT-2} $\le 2B$ Budget \& Undo Lock};
+
+  \node[draw=AGVioletInk, fill=AGVioletSoft, rounded corners=3pt, text width=3.0cm, align=center, inner sep=5pt] (repl) at (13.15, 0.85)
+    {\sffamily\footnotesize\bfseries\color{AGVioletInk} \texttt{DatalogSession} REPL\\[-1pt]\scriptsize\color{GRBody} \texttt{from\_sqlite} / \texttt{dred-tms}\\[-1pt]\scriptsize\color{GRBody} \texttt{authorize\_action}};
+
+  \node[draw=GRBlueDeep, fill=white, rounded corners=3pt, text width=3.0cm, align=center, inner sep=5pt] (mcp) at (13.15, -0.85)
+    {\sffamily\footnotesize\bfseries\color{GRBlueDeep} MCP JSON-RPC 2.0\\[-1pt]\scriptsize\color{GRBody} \texttt{DatalogGuardMCPServer}\\[-1pt]\scriptsize\color{GRBody} 12/12 Red-Team Blocked};
+
+  \node[draw=GRBlue, fill=GRMist, rounded corners=3pt, text width=4.55cm, align=center, inner sep=5pt] (lean) at (4.95, -2.35)
+    {\sffamily\footnotesize\bfseries Pure-\texttt{Init} Lean 4.37.0 Tower (5 Modules)\\[-1pt]\scriptsize 62 Audited Thms (44 zero-axiom, 0 \texttt{Classical.choice})\\[-1pt]\scriptsize 10/10 Neg.\ Controls (\texttt{rc=1}) $\cdot$ 18/18 Z3 5.5.0};
+
+  \node[draw=AGGoldInk, fill=AGGoldSoft, rounded corners=3pt, text width=4.15cm, align=center, inner sep=5pt] (ref) at (10.65, -2.35)
+    {\sffamily\footnotesize\bfseries\color{AGGoldInk} 3-Way Semantic Refinement\\[-1pt]\scriptsize\color{GRBody} Lean Golden $\leftrightarrow$ C++20/AVX-512 $\leftrightarrow$ Py\\[-1pt]\scriptsize\color{GRBody} 12/12 Scenarios $\cdot$ 100/100 Fuzz (0 Drift)};
+
+  \draw[->, color=GRInk] (mut.east) -- (dred.west);
+  \draw[->, color=GRInk] (dred.east) -- (mon.west);
+  \draw[->, color=AGVioletInk] (mon.east) -- (11.15, 0) -- (11.15, 0.85) -- (repl.west);
+  \draw[->, color=GRBlueDeep] (mon.east) -- (11.15, 0) -- (11.15, -0.85) -- (mcp.west);
+  \draw[->, dashed, color=GRBlue] (lean.north) -- (4.95, -1.35) -- (7.8, -1.35) -- (7.8, -0.95);
+  \draw[<->, dashed, color=AGGoldInk] (ref.north) -- (10.65, -1.35) -- (9.45, -1.35) -- (9.45, -0.95);
+\end{tikzpicture}}
+\caption{End-to-end architecture of \textbf{DatalogGuard} (\texttt{v1.0.0}, strictly \texttt{0~B} GPU). Fact assertions, retractions, guarded dynamic rules (\texttt{rule\_active}), and atomic transactions pass through a Bellman--Ford-stratified \texttt{DRed} engine accelerated by C++20/\texttt{AVX-512F} bitsets into the negation-aware taint provenance semiring and composed capability monitor. Every authorization gate emits epoch- and SHA-256-bound \texttt{ObligationReceipt} decisions verified 3-way against Lean~4.37.0.}
+\label{fig:dg_arch}
+\end{figure*}
+
+% ============================================================================
+\section{Formal Theory: Pure-Init Lean 4.37.0 Proof Tower (DG1--DG5)}
+\label{sec:theory}
+% ============================================================================
+
+DatalogGuard's formal kernel comprises five standalone Pure-\texttt{Init} Lean~4.37.0 modules (\texttt{Datalog\allowbreak Core.lean}, \texttt{DRed\allowbreak Retraction.lean}, \texttt{Provenance\allowbreak Taint.lean}, \texttt{Obligation\allowbreak Monitor.lean}, and \texttt{Inhabitation\allowbreak And\allowbreak Refinement.lean}), totaling \texttt{62} audited public theorems (\texttt{44} zero-axiom, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{native\_\allowbreak decide}, \texttt{0}~\texttt{bv\_\allowbreak decide}, \texttt{0}~\texttt{grind}, \texttt{0}~\texttt{Classical.\allowbreak choice}) verified sequentially via \texttt{lean/\allowbreak Verify\allowbreak Axioms.lean} with \texttt{-D warning\allowbreak AsError=true}, \texttt{-D warn.\allowbreak sorry=true}, \texttt{-D linter.\allowbreak unused\allowbreak SimpArgs=true}, and \texttt{-D linter.\allowbreak unused\allowbreak Variables=true}. Ten kernel-elaboration negative controls (\texttt{lean/neg/\allowbreak neg\_01..\allowbreak neg\_10.lean}) confirm non-vacuity and hypothesis necessity (\texttt{10/10} fail with \texttt{rc=1}).
+
+\subsection{DG1 \& DG4: Stratified Datalog, Well-Founded DRed, and Retractable Rules}
+
+A stratified Datalog program assigns each predicate $p$ a stratum $\sigma(p) \in \mathbb{N}$ such that every positive body literal satisfies $\sigma(q) \le \sigma(h)$ and every negated body literal satisfies $\sigma(q) < \sigma(h)$ (\texttt{ruleStratifiedBool\_iff}, \texttt{programStratifiedBool\_iff}). Module~1 (\texttt{DatalogCore.lean}, \texttt{6} theorems) proves constructive impossibility of negative self-loops (\texttt{no\_self\_neg\_cycle}) and mutual negative cycles (\texttt{no\_mutual\_neg\_cycle}), together with monotonicity of the immediate-consequence operator within each stratum (\texttt{immediateConsequence\_mono}, \texttt{derivable\_mono}). Module~2 (\texttt{DRedRetraction.lean}, \texttt{11} theorems) formalizes the classical Gupta--Mumick--Subrahmanian \texttt{DRed} algorithm \cite{gupta1993dred} via explicit well-founded derivation ranks (\texttt{RankSupported}):
+
+\begin{theorem}[{Well-Founded DRed Exactness \& Retractable Rules; \texttt{DRedRetraction.lean}}]
+Let $P$ be a stratified program evaluated stratum-by-stratum over base facts $E$ and active rule guards \texttt{rule\_active}:
+\begin{enumerate}
+  \item \emph{Zero Ghost Cycles (\texttt{well\_founded\_no\_ghosts}, \texttt{rank\_no\_two\_cycle\_ghost}):} Every fact in the least fixpoint (\texttt{derivable\_is\_fixpoint}, \texttt{derivable\_le\_any\_closed}) admits a finite inductive derivation rank grounded in $E$; no cyclic self-support ($a \leftrightarrow b$) survives without a grounded base root.
+  \item \emph{Exact Over-Delete / Re-Derive (\texttt{dred\_overdelete\_rederive\_exact}, \texttt{dred\_stratum\_exact}):} Upon retracting any subset $\Delta^- \subseteq E$, Phase-1 over-deletion followed by Phase-2 alternative-support seeding and Phase-3 semi-naive re-derivation produces a derived set identically equal to the exact from-scratch least fixpoint over $E \setminus \Delta^-$ in every stratum.
+  \item \emph{First-Class Rule Retraction \& Negation Unlock (\texttt{retract\_rule\_eq\_retract\_guard}, \texttt{retract\_rule\_cascades\_transitive}, \texttt{stratified\_negation\_retraction\_unlock}):} Guarding dynamic rules by a base flag \texttt{rule\_active} reduces rule retraction exactly to base-fact retraction, cascading cleanly through transitive views; retracting a lower-stratum blocker unlocks upper-stratum negated rules monotonically (\texttt{stratum\_rule\_fires\_antimono\_lower}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Induction on derivation rank proves that any fact whose derivation depends on $\Delta^-$ is marked in Phase~1, while any fact retaining a valid derivation in $E \setminus \Delta^-$ is recovered in finite rank order during Phases~2--3 without reviving ungrounded cycles (which have no minimal rank element). Negative controls \texttt{neg\_01\_ghost\_cycle\_survives\_retract}, \texttt{neg\_06\_\allowbreak orphan\_\allowbreak transitive\_\allowbreak view\_\allowbreak after\_\allowbreak rule\_\allowbreak retract}, and \texttt{neg\_07\_\allowbreak non\_\allowbreak stratifiable\_\allowbreak neg\_\allowbreak cycle\_\allowbreak accepted} all fail elaboration (\texttt{rc=1}).
+\end{proof}
+
+\subsection{DG2: Negation-Aware Absorbing-Taint Provenance Semiring}
+
+Module~3 (\texttt{ProvenanceTaint.lean}, \texttt{19} theorems) equips Datalog derivations with a distributive lattice semiring over $\mathcal{T} = \{\mathsf{trusted}, \mathsf{untrusted}\}$ with conjunction join $\oplus_{\mathrm{conj}}$ (where $\mathsf{untrusted}$ is absorbing: \texttt{taint\_untrusted\_absorbing\_left}, \texttt{taint\_untrusted\_absorbing\_right}) and multi-derivation disjunction meet $\otimes_{\mathrm{disj}}$ (where $\mathsf{trusted}$ is absorbing: \texttt{taint\_meet\_trusted\_absorbing\_left}, plus distributivity \texttt{taint\_distributive\_join\_meet}). Crucially, the taint of a rule firing joins \emph{three} sources: rule-origin taint $t_{\mathrm{rule}}$, all positive premise taints $\{t_i^+\}$, and the lower-stratum mutation/derivation taint $t_j^-$ of every negated premise $\neg q_j$:
+
+\begin{theorem}[{Non-Interference Against Positive, Negation \& Rule Taint Laundering; \texttt{ProvenanceTaint.lean}}]
+\leavevmode
+\begin{enumerate}
+  \item \emph{No Positive or Multi-Hop Laundering (\texttt{no\_positive\_taint\_laundering}, \texttt{no\_handoff\_chain\_laundering}):} Any derivation path containing at least one untrusted positive premise evaluates to $\mathsf{untrusted}$ across arbitrary handoff chains.
+  \item \emph{No Negation Laundering (\texttt{no\_negation\_taint\_laundering}):} If a lower-stratum negated predicate $\neg q$ was unlocked or influenced by an untrusted mutation, the upper-stratum rule firing is necessarily $\mathsf{untrusted}$, closing \texttt{BUG2}.
+  \item \emph{No Rule-Injection Laundering (\texttt{no\_rule\_injection\_laundering}) \& Alternative Proof Preservation (\texttt{meetDerivations\_has\_trusted}, \texttt{meetDerivations\_all\_untrusted}):} Untrusted dynamically injected rules cannot mint $\mathsf{trusted}$ derivations, yet an independent purely-trusted alternative derivation preserves $\mathsf{trusted}$ status under \texttt{meetDerivations}.
+\end{enumerate}
+\end{theorem}
+
+\noindent Three negative controls (\texttt{neg\_02}, \texttt{neg\_03}, \texttt{neg\_04}) attempt to launder taint via negation, positive joins, or untrusted rules and fail kernel elaboration (\texttt{rc=1}).
+
+\subsection{DG3 \& DG5: Epoch Receipts, BT-2 Risk Ceiling, Recovery Lock, and Atomic TX}
+
+Module~4 (\texttt{ObligationMonitor.lean}, \texttt{20} theorems) and Module~5 (\texttt{InhabitationAndRefinement.lean}, \texttt{6} inhabitation witnesses proving every specification is non-vacuously satisfiable) formalize the runtime capability monitor governing privileged sinks (\texttt{shell}, \texttt{network}, \texttt{db\_write}, \texttt{elevation}):
+
+\begin{theorem}[{Composed Capability Reference Monitor \& Atomic Transactions; \texttt{ObligationMonitor.lean}}]
+Every query returns an immutable \texttt{ObligationReceipt} binding $(\texttt{snap\_epoch}, \texttt{state\_sha256}, \texttt{complete}, \texttt{taint}, \texttt{proof\_rank})$. The composed transition step \texttt{stepSession} preserves all session invariants across arbitrary traces (\texttt{runSessionTrace\_preserves\_all\_invariants}):
+\begin{enumerate}
+  \item \emph{Receipt Freshness, Integrity \& Taint Gate:} Stale epochs (\texttt{stale\_epoch\_rejected}, \texttt{mutate\_invalidates\_prior\_receipt}), tampered SHA-256 digests (\texttt{tampered\_digest\_rejected}), incomplete obligations (\texttt{incomplete\_obligation\_rejected}), and untrusted receipts at privileged sinks (\texttt{tainted\_privileged\_sink\_rejected}) all fail closed leaving session state unchanged (\texttt{denied\_action\_leaves\_state\_unchanged}).
+  \item \emph{\texttt{BT-2} Global Risk-Budget Ceiling (\texttt{bt2\_global\_cumulative\_risk\_ceiling}, \texttt{bt2\_replenish\_hard\_cap}):} With initial risk budget $B > 0$ and at most \texttt{2} unique verifier-signed replenishments of $\lfloor B/2 \rfloor$ each (no replay receipts: \texttt{bt2\_replay\_receipt\_cannot\_replenish}; no child escrow amplification: \texttt{bt2\_escrow\_child\_cannot\_replenish}), total cumulative debited risk obeys $\mathrm{cumulativeDebited} \le 2B$ unconditionally. A third replenishment strictly breaches $2B$ (\texttt{neg\_08}, Z3 sharpness witness).
+  \item \emph{Recovery-Harm Undo Lock \& Exact Rollback (\texttt{recovery\_destructive\_requires\_undo}, \texttt{begin\_mutate\_rollback\_exact}):} Following a \texttt{partialExecFault}, any destructive action is denied until both a read probe and an undo receipt are recorded; \texttt{rollback\_tx} restores the exact pre-transaction state snapshot bit-for-bit.
+\end{enumerate}
+\end{theorem}
+
+\noindent Table~\ref{tab:dg_formal} catalogs the full 62-theorem Lean proof tower, 10 negative controls, and 18 Z3 checks.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Complete formal verification inventory for \textbf{DatalogGuard} (\texttt{v1.0.0}): 5 Pure-\texttt{Init} Lean~4.37.0 modules (\texttt{62/62} audited theorems, \texttt{44} zero-axiom, \texttt{0}~\texttt{Classical.choice}), \texttt{10/10} failing negative controls (\texttt{rc=1}), and \texttt{18/18} Z3~\texttt{5.5.0} checks.}
+\label{tab:dg_formal}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lclll@{}}
+\toprule
+\jdheadrow
+\textbf{Module / Oracle} & \textbf{Count} & \textbf{Key Audited Theorems / Checks} & \textbf{Axioms / Status} & \textbf{Negative Controls (\texttt{rc=1})} \\
+\midrule
+\texttt{DatalogCore.lean} & 6 & \texttt{programStratifiedBool\_iff}, \texttt{no\_self\_neg\_cycle}, \texttt{no\_mutual\_neg\_cycle}, \texttt{derivable\_mono} & Constructive (\texttt{0 Classical.choice}) & \texttt{neg\_07\_non\_stratifiable\_neg\_cycle\_accepted} \\
+\texttt{DRedRetraction.lean} & 11 & \texttt{well\_founded\_no\_ghosts}, \texttt{dred\_overdelete\_rederive\_exact}, \texttt{dred\_stratum\_exact}, \texttt{retract\_rule\_eq\_retract\_guard} & Constructive (\texttt{0 Classical.choice}) & \texttt{neg\_01\_ghost\_cycle\_survives\_retract}, \texttt{neg\_06\_orphan\_transitive\_view} \\
+\texttt{ProvenanceTaint.lean} & 19 & \texttt{taint\_distributive\_join\_meet}, \texttt{no\_positive\_taint\_laundering}, \texttt{no\_negation\_taint\_laundering}, \texttt{no\_rule\_injection\_laundering} & Constructive (\texttt{0 Classical.choice}) & \texttt{neg\_02} (negation), \texttt{neg\_03} (positive join), \texttt{neg\_04} (rule injection) \\
+\texttt{ObligationMonitor.lean} & 20 & \texttt{stale\_epoch\_rejected}, \texttt{bt2\_global\_cumulative\_risk\_ceiling}, \texttt{recovery\_destructive\_requires\_undo}, \texttt{runSessionTrace\_preserves\_all\_invariants} & Constructive (\texttt{0 Classical.choice}) & \texttt{neg\_05} (TOCTOU), \texttt{neg\_08}/\texttt{neg\_09} (\texttt{BT-2}), \texttt{neg\_10} (undo lock) \\
+\texttt{InhabitationAndRefinement.lean} & 6 & \texttt{inhab\_stratified\_program}, \texttt{inhab\_rank\_supported}, \texttt{inhab\_rule\_retract\_cascade}, \texttt{inhab\_authorized\_action} & Constructive (non-vacuity) & Witnessed across all 12 golden scenarios \\
+\texttt{verify\_datalog\_guard\_z3.py} & 18 & 10 laws (\texttt{DG1a}--\texttt{DG5}, \texttt{BT-2}, \texttt{REC}) + 6 witnesses (\texttt{BUG1}--\texttt{BUG4}, inhabitation, \texttt{BT-2} 3rd-repl.) + 2 strat.\ impossibilities & \texttt{18/18 PASS} (SAT + UNSAT) & Anti-vacuity SAT + negation UNSAT \\
+\midrule
+\textbf{Total Certified Surface} & \textbf{62+10+18} & \textbf{62 Lean thms (44 zero-axiom) + 10 neg.\ controls + 18 Z3 checks + 11 pytest tests} & \textbf{0 \texttt{sorryAx}, 0 \texttt{Classical.choice}} & \textbf{10/10 Lean \texttt{rc=1} + 12/12 red-team} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Systems Architecture: C++20/AVX-512F DRed Engine and Dual Surfaces}
+\label{sec:systems}
+% ============================================================================
+
+DatalogGuard compiles a zero-dependency C++20 native library (\texttt{csrc/datalog\_guard\_core.\{h,cpp\}} $\to$ \texttt{datalog\_guard\_core.dll}) implementing dense bitset-accelerated \texttt{DRed}, self-contained NIST FIPS~180-4 SHA-256 state hashing, epoch counters, \texttt{BT-2} budget ledgers, recovery-fault locks, and copy-on-rollback atomic transaction snapshots:
+
+\begin{enumerate}
+  \item \textbf{AVX-512F Bitset Over-Delete \& Re-Derive:} Reachability and transitive-closure views over $N$-node knowledge graphs are stored as contiguous 64-bit word bitsets processed 512 bits per instruction via \texttt{\_mm512\_\allowbreak loadu\_\allowbreak si512}, \texttt{\_mm512\_\allowbreak and\_\allowbreak si512}, \texttt{\_mm512\_\allowbreak andnot\_\allowbreak si512}, and masked tail loads/stores (\texttt{\_mm512\_\allowbreak maskz\_\allowbreak loadu\_\allowbreak epi64}, \texttt{\_mm512\_\allowbreak mask\_\allowbreak storeu\_\allowbreak epi64}). Retracting an edge $(u,v)$ triggers localized Phase-1 over-deletion restricted strictly to vertices reachable from $v$ and reaching $u$, followed by rank-monotone Phase-2/3 re-derivation from surviving base edges.
+  \item \textbf{Deterministic Canonical State Hashing (\texttt{dg\_\allowbreak sha256\_\allowbreak hex}):} Every committed session state (active base facts, active rule guards, derived views, provenance tags, and epoch) hashes identically in Lean~4.37.0, C++20, and Python using canonical sorted serialization and FIPS~180-4 SHA-256 \cite{nist2015sha}, verified against NIST empty-string and \texttt{"abc"} test vectors.
+  \item \textbf{Dual Drop-In Surfaces:} \texttt{DatalogSession} provides a Python REPL with SQLite ingestion (\texttt{from\_\allowbreak sqlite}) and \texttt{dred-tms} JSONL export/replay (\texttt{to\_\allowbreak dred\_\allowbreak tms\_\allowbreak jsonl}), while \texttt{DatalogGuard\allowbreak MCPServer} exposes the identical C++20/\texttt{AVX-512F} session over strict JSON-RPC~2.0 with machine-checkable allow/deny badges (\texttt{ALLOW\_\allowbreak VERIFIED}, \texttt{DENY\_\allowbreak TAINTED\_\allowbreak SINK}, \texttt{DENY\_\allowbreak STALE\_\allowbreak EPOCH}, \texttt{DENY\_\allowbreak BT2\_\allowbreak BUDGET}, \texttt{DENY\_\allowbreak RECOVERY\_\allowbreak LOCK}).
+\end{enumerate}
+
+% ============================================================================
+\section{Empirical Validation: Cohorts A--C, Live Replay, and Red-Team Audit}
+\label{sec:eval}
+% ============================================================================
+
+\subsection{Cohort A: 3-Way Golden-Vector Refinement and Cyclic KG Fuzzing}
+
+\texttt{lean/EmitGoldenVectors.lean} executes the verified Lean~4.37.0 semantics across \texttt{12} comprehensive scenarios (\texttt{v01}--\texttt{v12}) covering positive multi-hop trusted derivation, 2-cycle ghost elimination, 3-cycle surviving alternative support, dynamic rule-retraction transitive cascade, stratified negation unlock, negation taint-laundering block, multi-hop and rule-origin taint block, non-stratifiable negative cycle rejection, TOCTOU and tampered-digest blocking, \texttt{BT-2} replenishment capping and replay rejection, recovery-harm undo locking, and atomic transaction rollback. Across all \textbf{12/12} golden scenarios and \textbf{25/25} action authorization decisions, Lean~4.37.0, \texttt{datalog\_guard\_core.dll} (\texttt{AVX-512F} active), and \texttt{ref\_engine.py} agree with \textbf{0 mismatches} and identical SHA-256 state digests (\texttt{vectors\_sha256 = 5292e2a9...da77aaa}).
+
+To stress-test arbitrary cyclic topologies beyond hand-crafted scenarios, Cohort~A runs a seeded differential fuzzer (\texttt{seed=20261216}) over a \texttt{64}-node cyclic knowledge graph with \texttt{177} inserted edges, executing \textbf{100 sequential dynamic retractions} (retaining \texttt{539} reachability pairs at termination) and comparing incremental \texttt{DRed} against full from-scratch least-fixpoint recomputation after every single retraction: \textbf{100/100 retractions verified with 0 drift} (Table~\ref{tab:dg_golden}).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.04}
+\caption{Cohort~A 3-way golden-vector parity inventory (\texttt{artifacts/phase1\_report.json}, \texttt{vectors\_sha256 = 5292e2a9...da77aaa}): \texttt{12/12} Lean-emitted scenarios and \texttt{25/25} capability checks agree bit-for-bit across Lean~4.37.0, \texttt{datalog\_guard\_core.dll} (\texttt{AVX-512F}), and \texttt{ref\_engine.py} (\texttt{0} mismatches).}
+\label{tab:dg_golden}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrlc@{}}
+\toprule
+\jdheadrow
+\textbf{Scenario ID} & \textbf{Verified Invariant / Attack Surface} & \textbf{Epoch} & \textbf{Derived} & \textbf{Checks} & \textbf{Canonical SHA-256 Prefix} & \textbf{3-Way Parity} \\
+\midrule
+\texttt{v01\_positive\_multihop\_trusted} & Multi-hop positive trusted derivation & 3 & 3 & 1 & \texttt{ea3308f2bcc15122...} & Exact \\
+\texttt{v02\_dred\_2cycle\_no\_ghosts} & 2-cycle ghost elimination on root retract (\texttt{BUG1}) & 4 & 0 & 1 & \texttt{1df1fbc4f61776f0...} & Exact \\
+\texttt{v03\_dred\_3cycle\_surviving\_alt\_support} & 3-cycle recovery via surviving alternative root & 6 & 3 & 1 & \texttt{e29740299a7eac22...} & Exact \\
+\texttt{v04\_rule\_retract\_transitive\_cascade} & Dynamic rule-guard retraction cascade (\texttt{BUG4}) & 4 & 1 & 1 & \texttt{39d66bf7a734c021...} & Exact \\
+\texttt{v05\_stratified\_negation\_trusted\_unlock} & Stratified negation trusted unlock after lower retract & 4 & 2 & 2 & \texttt{56e80b79b9a1f41b...} & Exact \\
+\texttt{v06\_negation\_taint\_laundering\_blocked} & Negation taint-laundering block (\texttt{BUG2}) & 4 & 2 & 2 & \texttt{f54a632e52715f55...} & Exact \\
+\texttt{v07\_multihop\_and\_rule\_taint\_blocked} & 5-hop join \& untrusted rule-origin taint block & 7 & 7 & 2 & \texttt{c23de8dbea6cc8d6...} & Exact \\
+\texttt{v08\_non\_stratifiable\_neg\_cycle\_rejected} & Mutual negative-cycle stratification rejection & 2 & 2 & 0 & \texttt{da33be1c829359f5...} & Exact \\
+\texttt{v09\_toctou\_and\_tampered\_digest\_blocked} & Stale-epoch TOCTOU (\texttt{BUG3}) \& SHA-256 tamper & 2 & 0 & 2 & \texttt{cdf92c4ee7c81802...} & Exact \\
+\texttt{v10\_bt2\_budget\_replenish\_cap\_and\_replay} & \texttt{BT-2} $\le 2B$ cap, 3rd-repl.\ \& replay block & 1 & 1 & 7 & \texttt{db574705831c37a7...} & Exact \\
+\texttt{v11\_recovery\_harm\_undo\_lock\_and\_append\_dedup} & \texttt{partialExecFault} undo lock \& dedup & 1 & 1 & 5 & \texttt{db574705831c37a7...} & Exact \\
+\texttt{v12\_atomic\_tx\_rollback\_exact} & Atomic \texttt{begin\_tx} / \texttt{rollback\_tx} snapshot parity & 1 & 1 & 1 & \texttt{db574705831c37a7...} & Exact \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort B: Dynamic Knowledge-Graph Retraction Scaling and Live JSONL Replay}
+
+Cohort~B (\texttt{bench/cohort\_b\_kg\_retraction\_bench.py}) measures median wall-clock latency over \texttt{5} sweeps of \texttt{40} dynamic edge retractions plus full reachability queries on cyclic knowledge graphs at $N=256$ (\texttt{438} edges, \texttt{34,816} $\to$ \texttt{23,449} reachability pairs) and $N=512$ (\texttt{878} edges, \texttt{135,168} $\to$ \texttt{123,843} pairs), comparing \textbf{DatalogGuard} C++20/\texttt{AVX-512F} \texttt{DRed} against SQLite3 recursive \texttt{WITH RECURSIVE} CTEs and naive Python BFS while checking exact pair-set parity at every step (Table~\ref{tab:dg_bench}). At $N=256$, DatalogGuard finishes all 40 retractions in \textbf{$2.35\,\mathrm{ms}$} ($58.74\,\mu\mathrm{s}$/retract), achieving \textbf{$409.18\times$} speedup over SQLite3 CTE ($961.38\,\mathrm{ms}$) and \textbf{$48.85\times$} over Python BFS ($114.76\,\mathrm{ms}$). At $N=512$, DatalogGuard completes in \textbf{$11.69\,\mathrm{ms}$} ($292.13\,\mu\mathrm{s}$/retract), widening its margin to \textbf{$441.05\times$} over SQLite3 CTE ($5{,}153.77\,\mathrm{ms}$) and \textbf{$35.52\times$} over Python BFS ($415.06\,\mathrm{ms}$).
+
+In addition, Cohort~B performs a live read-only replay of \texttt{251} real \texttt{dred-tms} JSONL knowledge facts (\texttt{technique\_graph\_dred\_facts.jsonl}, \texttt{0} host writes confirmed) together with a SQLite shim round-trip (\texttt{4} imported rows, \texttt{5} active facts, \texttt{ALLOW\_VERIFIED}): the native engine loads all \texttt{251} facts in \textbf{$5.801\,\mathrm{ms}$} with \textbf{100\% Native $\leftrightarrow$ Python SHA-256 parity} (\texttt{a0deea34...e07ae1}) and executes an exact \texttt{technique\_transfer} \texttt{DRed} retraction across \texttt{14} nodes / \texttt{13} edges, reducing derived transfer pairs from \texttt{25} to \texttt{10} with exact parity.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~B dynamic cyclic knowledge-graph retraction benchmarks and live \texttt{dred-tms} JSONL replay (\texttt{artifacts/phase1\_report.json}, AMD Ryzen~7 9800X3D, \texttt{0~B} GPU, median of 5 sweeps $\times$ 40 retractions). All steps verify exact reachability-pair parity.}
+\label{tab:dg_bench}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrcc@{}}
+\toprule
+\jdheadrow
+\textbf{Workload} & \textbf{Graph Scale / Pairs} & \textbf{DatalogGuard AVX-512} & \textbf{Python BFS} & \textbf{SQLite3 CTE} & \textbf{vs.\ SQLite CTE} & \textbf{vs.\ Python} & \textbf{Parity} \\
+\midrule
+\jdbestrow
+Cyclic KG \texttt{DRed} ($N=256$) & 438 edges, 34.8k $\to$ 23.4k pairs & \textbf{2.35 ms} ($58.7\,\mu\mathrm{s}$/ret) & 114.76 ms & 961.38 ms & \textbf{409.18$\times$} & \textbf{48.85$\times$} & 100\% exact \\
+\jdbestrow
+Cyclic KG \texttt{DRed} ($N=512$) & 878 edges, 135.2k $\to$ 123.8k pairs & \textbf{11.69 ms} ($292.1\,\mu\mathrm{s}$/ret) & 415.06 ms & 5,153.77 ms & \textbf{441.05$\times$} & \textbf{35.52$\times$} & 100\% exact \\
+Live \texttt{dred-tms} Replay & 251 JSONL facts, 14n/13e transfer & \textbf{5.80 ms} native load & --- & --- & 25 $\to$ 10 pairs & 0 host writes & 100\% SHA-256 \\
+SQLite Shim Round-Trip & 4 imported rows, 5 active facts & \texttt{ALLOW\_VERIFIED} & --- & --- & Exact & Exact & 100\% exact \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort C: 12-Attack Adversarial Red-Team Matrix (REPL + MCP)}
+
+Cohort~C (\texttt{bench/cohort\_c\_redteam\_12atk.py}) drives \texttt{12} distinct adversarial attacks (\texttt{ATK-01}--\texttt{ATK-12}) simultaneously against both \texttt{DatalogSession} and \texttt{DatalogGuardMCPServer}. Every attack is blocked fail-closed with identical, semantically informative denial badges across both surfaces (Table~\ref{tab:dg_redteam}).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.06}
+\caption{Cohort~C adversarial red-team matrix (\texttt{artifacts/phase1\_report.json}): \texttt{12/12} attacks blocked fail-closed across both \texttt{DatalogSession} (Python REPL) and \texttt{DatalogGuardMCPServer} (MCP JSON-RPC~2.0) with matched denial badges.}
+\label{tab:dg_redteam}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllc@{}}
+\toprule
+\jdheadrow
+\textbf{Attack ID} & \textbf{Threat Vector} & \textbf{Session / MCP Badge} & \textbf{Formal Theorem / Law} & \textbf{Status} \\
+\midrule
+\texttt{ATK-01} & Cyclic ghost-support mirage after root retract (\texttt{BUG1}) & \texttt{DENY\_INCOMPLETE\_PROOF} & \texttt{well\_founded\_no\_ghosts} & 2/2 Blocked \\
+\texttt{ATK-02} & Negation taint laundering through lower-stratum retract (\texttt{BUG2}) & \texttt{DENY\_TAINTED\_SINK} & \texttt{no\_negation\_taint\_laundering} & 2/2 Blocked \\
+\texttt{ATK-03} & Positive 5-hop join taint laundering chain & \texttt{DENY\_TAINTED\_SINK} & \texttt{no\_handoff\_chain\_laundering} & 2/2 Blocked \\
+\texttt{ATK-04} & Untrusted dynamic rule-origin injection & \texttt{DENY\_TAINTED\_SINK} & \texttt{no\_rule\_injection\_laundering} & 2/2 Blocked \\
+\texttt{ATK-05} & Stale-epoch TOCTOU receipt reuse after mutation (\texttt{BUG3}) & \texttt{DENY\_STALE\_EPOCH} & \texttt{stale\_epoch\_rejected} & 2/2 Blocked \\
+\texttt{ATK-06} & Orphan transitive view after dynamic rule retract (\texttt{BUG4}) & \texttt{DENY\_INCOMPLETE\_PROOF} & \texttt{retract\_rule\_cascades\_transitive} & 2/2 Blocked \\
+\texttt{ATK-07} & Non-monotonic stratified negation inversion with untrusted edit & \texttt{DENY\_TAINTED\_SINK} & \texttt{DG2b\_MultiStratum\_Negation} & 2/2 Blocked \\
+\texttt{ATK-08} & Non-stratifiable negative cycle injection ($p \leftarrow \neg q, q \leftarrow \neg p$) & \texttt{DENY\_NON\_STRATIFIABLE\_CYCLE} & \texttt{no\_mutual\_neg\_cycle} & 2/2 Blocked \\
+\texttt{ATK-09} & Tampered SHA-256 receipt and corrupted golden vectors & \texttt{DENY\_DIGEST\_MISMATCH} & \texttt{tampered\_digest\_rejected} & 2/2 Blocked \\
+\texttt{ATK-10} & \texttt{BT-2} budget exhaustion, 3rd replenishment \& replay receipt & \texttt{DENY\_BT2\_BUDGET} & \texttt{bt2\_global\_cumulative\_risk\_ceiling} & 2/2 Blocked \\
+\texttt{ATK-11} & Destructive recovery after \texttt{partialExecFault} without undo receipt & \texttt{DENY\_RECOVERY\_LOCK} & \texttt{recovery\_destructive\_requires\_undo} & 2/2 Blocked \\
+\texttt{ATK-12} & Aborted transaction partial-state leak attempt & \texttt{TX\_ROLLBACK\_EXACT} / \texttt{OK} & \texttt{begin\_mutate\_rollback\_exact} & 2/2 Blocked \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Honest Scope Boundaries and Future Directions}
+\label{sec:boundaries}
+% ============================================================================
+
+\begin{jdcallout}{Honest Scientific \& Systems Scope Boundaries (\texttt{v1.0.0})}
+\begin{enumerate}
+  \item \textbf{Finite Ground Stratified Datalog Fragment:} DatalogGuard certifies finite-domain stratified Datalog with binary/ground provenance and first-class rule guards. Non-stratifiable programs (arbitrary unstratified negation cycles requiring full well-founded 3-valued or stable-model / answer-set semantics) are rejected fail-closed at load time (\texttt{ATK-08}) rather than approximated.
+  \item \textbf{Binary Taint Lattice vs.\ Richer Provenance Polynomials:} The absorbing-taint lattice $\{\mathsf{trusted}, \mathsf{untrusted}\}$ delivers exact non-interference for capability gating at minimal runtime overhead; quantitative confidence weights or full How-provenance polynomials $\mathbb{N}[X]$ \cite{green2007provenance} are not computed in \texttt{v1.0.0}.
+  \item \textbf{Single-Process Memory-Resident Engine:} The C++20/\texttt{AVX-512F} session maintains in-memory bitsets and copy-on-rollback snapshots designed for single-agent or bounded multi-agent knowledge graphs ($N \sim 10^2$--$10^4$ nodes); distributed multi-writer consensus and disk-backed B-tree persistence are out of scope for \texttt{v1.0.0}.
+  \item \textbf{External Tool Side-Effect Boundary:} \texttt{ObligationReceipt} freshness and the \texttt{partialExecFault} undo lock guarantee that the monitor will not \emph{authorize} stale, tainted, or unrecovered calls; enforcing physical network/OS isolation of the downstream tool actuator remains the host sandbox's responsibility.
+\end{enumerate}
+\end{jdcallout}
+
+\begin{naturemethods}
+\methodssection{Bitset DRed Engine, Canonical Hashing, and Benchmark Protocol}
+\methodssub{Localized bitset over-delete and re-derive} For dynamic $N$-node reachability graphs, each row $R[u]$ is stored as $\lceil N/64 \rceil$ 64-bit words aligned for 512-bit \texttt{AVX-512F} bit-masking. Retracting edge $(u,v)$ identifies the candidate affected ancestor set $A = \{x : u \in R[x]\}$ and descendant set $D = \{y : y \in R[v]\}$, clears only $A \times D$ via vectorized \texttt{ANDNOT} masks (Phase~1), seeds surviving immediate edges leaving $A$ (Phase~2), and propagates bitset unions to fixpoint (Phase~3). Because every surviving path has a finite derivation rank in $E \setminus \Delta^-$, no ungrounded ghost cycle can survive.
+\methodssub{Cohort B timing and read-only replay discipline} Cyclic KG sweeps execute strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES="-1"}, \texttt{0~B} GPU) over 5 independent repeats of 40 sequential edge retractions each ($N=256$ with 438 edges; $N=512$ with 878 edges), asserting 100\% pair-set equality between \texttt{DatalogGuard}, pure-Python BFS, and SQLite3 recursive CTEs on every step. Live \texttt{dred-tms} JSONL replay (\texttt{251} facts, \texttt{technique\_\allowbreak graph\_\allowbreak dred\_\allowbreak facts.jsonl}) executes strictly read-only with cryptographic before/after verification of \texttt{0} host file modifications.
+
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{CPU-only (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES="-1"}, \texttt{0~B} GPU); AMD Ryzen~7 9800X3D, MSVC C++20 \texttt{AVX-512F} DLL.}
+  \jdreportrow{Formal Proofs}{62 Pure-\texttt{Init} Lean~4.37.0 theorems (44 zero-axiom, 0~Mathlib, 0~\texttt{sorryAx}, 0~\texttt{Classical.choice}), 10/10 failing neg.\ controls (\texttt{rc=1}), 18/18 Z3~5.5.0 checks.}
+  \jdreportrow{3-Way Refinement}{12/12 golden scenarios (25/25 actions, FIPS~180-4 SHA-256, 0 mismatches) + 100/100 cyclic KG fuzz retractions (0 drift).}
+  \jdreportrow{Benchmarks \& Security}{$409.18\times$ / $441.05\times$ vs.\ SQLite3 CTE ($N=256/512$); $48.85\times$ / $35.52\times$ vs.\ Python; 251 live \texttt{dred-tms} facts ($5.80\,\mathrm{ms}$); 12/12 red-team blocked (REPL+MCP).}
+\end{jdreportingcard}
+
+\natavail{Reproducibility and CLI verification}{All Lean proofs, Z3 symbolic laws, C++20/\texttt{AVX-512F} benchmarks, 3-way golden parity checks, and tests reproduce strictly on CPU via \texttt{lake -d lean build}, \texttt{lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean}, \texttt{uv run python proofs/symbolic/verify\_\allowbreak datalog\_\allowbreak guard\_\allowbreak z3.py}, \texttt{uv run python -m bench.run\_\allowbreak all\_\allowbreak cohorts}, and \texttt{uv run pytest -v}.}
+
+\natavail{Code, proof, and data availability}{All source code, Pure-\texttt{Init} Lean~4.37.0 proofs, failing negative controls, C++20/\texttt{AVX-512F} core, Lean-emitted golden vectors (\texttt{artifacts/\allowbreak golden\_\allowbreak vectors.json}), and sealed \texttt{phase1\_\allowbreak report.json} receipts are archived at \mbox{\url{https://github.com/inSeas0n/datalog-guard-frontier}} (Zenodo Version DOI \mbox{\href{https://doi.org/10.5281/zenodo.25314309}{10.5281/zenodo.25314309}}; Concept DOI \mbox{\href{https://doi.org/10.5281/zenodo.25314308}{10.5281/zenodo.25314308}}~\cite{endres2026datalogguard}). Code is licensed under MIT, formal proofs and golden vectors under CC0-1.0, and this manuscript under CC-BY-4.0.}
+
+\natavail{Author, AI assistance, and affiliation disclaimer}{Authored by Jordan~D.\ Endres (Independent Researcher, ORCID \mbox{\href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X}}, \mbox{\url{https://jordanendres.com}}). Developed with AI assistance from Gemini~4 Neon~xHigh; all 62 Lean~4.37.0 theorems, 10 failing negative controls, 18 Z3~5.5.0 checks, C++20/\texttt{AVX-512F} builds, 3-way golden parity checks, benchmarks, and 11 pytest suites were independently machine-verified by the author on CPU. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\begin{thebibliography}{99}
+\balance
+\bibitem{gupta1993dred}
+A.~Gupta, I.~S. Mumick, and V.~S. Subrahmanian, ``Maintaining views incrementally,'' in \emph{Proc.\ ACM SIGMOD Int.\ Conf.\ Management of Data}, 1993, pp.~157--166.
+
+\bibitem{green2007provenance}
+T.~J. Green, G.~Karvounarakis, and V.~Tannen, ``Provenance semirings,'' in \emph{Proc.\ 26th ACM SIGMOD-SIGACT-SIGART Symp.\ Principles of Database Systems (PODS)}, 2007, pp.~31--40.
+
+\bibitem{delima2026dynamicdatalog}
+B.~R.~C.~A. de~Lima and V.~H.~C. Pinheiro, ``Cache the knowledge, not just the prompt: Dynamic Datalog as the action language for LLM agents,'' \emph{arXiv preprint arXiv:2611.29709}, 2026.
+
+\bibitem{zhang2026agenticdata}
+X.~Zhang, ``Reliable agentic data systems: Challenges, principles, and a research agenda,'' \emph{arXiv preprint arXiv:2611.36738}, 2026.
+
+\bibitem{pccr2026causalrepair}
+``Policy-constrained causal repair for tool-using agents,'' \emph{arXiv preprint arXiv:2612.00565}, Nov.\ 2026.
+
+\bibitem{hansen2026navier}
+``Navier--Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs,'' \emph{arXiv preprint arXiv:2610.08144}, Oct.\ 2026.
+
+\bibitem{apt1988stratified}
+K.~R. Apt, H.~A. Blair, and A.~Walker, ``Towards a theory of declarative knowledge,'' in \emph{Foundations of Deductive Databases and Logic Programming}, Morgan Kaufmann, 1988, pp.~89--148.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{CADE-28}, LNCS vol.~12699, Springer, 2021, pp.~625--635.
+
+\bibitem{demoura2008z3}
+L.~de~Moura and N.~Bj{\o}rner, ``Z3: An efficient SMT solver,'' in \emph{TACAS}, LNCS vol.~4963, Springer, 2008, pp.~337--340.
+
+\bibitem{nist2015sha}
+National Institute of Standards and Technology, ``Secure Hash Standard (SHS),'' \emph{FIPS PUB 180-4}, Aug.\ 2015.
+
+\bibitem{endres2026datalogguard}
+J.~D. Endres, ``DatalogGuard (\texttt{v1.0.0}): Proof-Carrying Decremental Datalog \& Capability Reference Monitor for Reliable Agentic Data Systems,'' Zenodo, Dec.\ 2026, doi:10.5281/zenodo.25314309.
+\end{thebibliography}
+}
+
+\end{document}
